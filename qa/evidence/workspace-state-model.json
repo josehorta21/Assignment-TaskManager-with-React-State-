@@ -1,0 +1,472 @@
+{
+  "build": "production dist sha256 e0b064a4ae5cdad519bd14dacf6693e6dd60acfae86e7b4c4036fed045e31b2e",
+  "executed_utc": "2026-12-05T02:27:04.324145+00:00",
+  "browser": "Chromium 158.0.8127.0",
+  "playwright": "1.62.0",
+  "steps_per_seed": 35,
+  "replay": "python qa/state-model.py --steps 35 --seed 361 --seed 2026 --seed 51423",
+  "runs": [
+    {
+      "seed": 361,
+      "actions_verified": 35,
+      "counts": {
+        "invalid submission": 7,
+        "add": 8,
+        "add with repeated title": 6,
+        "complete": 11,
+        "undo": 9
+      },
+      "trace": [
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "enter",
+          "  Plan  "
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "click",
+          "Peer  review"
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "complete",
+          2
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "enter",
+          "Peer  review"
+        ],
+        [
+          "complete",
+          4
+        ],
+        [
+          "undo",
+          2
+        ],
+        [
+          "click",
+          "   "
+        ],
+        [
+          "enter",
+          "Peer  review"
+        ],
+        [
+          "enter",
+          ""
+        ],
+        [
+          "click",
+          "Peer  review"
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "complete",
+          2
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "enter",
+          ""
+        ],
+        [
+          "complete",
+          6
+        ],
+        [
+          "click",
+          " "
+        ],
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "undo",
+          2
+        ],
+        [
+          "undo",
+          6
+        ],
+        [
+          "enter",
+          "  Plan  "
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "undo",
+          0
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "seed": 2026,
+      "actions_verified": 35,
+      "counts": {
+        "invalid submission": 5,
+        "add": 9,
+        "add with repeated title": 5,
+        "complete": 12,
+        "undo": 9
+      },
+      "trace": [
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "enter",
+          "  Plan  "
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "click",
+          "R"
+        ],
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "complete",
+          2
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "click",
+          "  Café  "
+        ],
+        [
+          "click",
+          "R"
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "undo",
+          2
+        ],
+        [
+          "enter",
+          " "
+        ],
+        [
+          "complete",
+          3
+        ],
+        [
+          "complete",
+          4
+        ],
+        [
+          "undo",
+          4
+        ],
+        [
+          "click",
+          "R"
+        ],
+        [
+          "undo",
+          3
+        ],
+        [
+          "complete",
+          4
+        ],
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "enter",
+          "R"
+        ],
+        [
+          "complete",
+          5
+        ],
+        [
+          "enter",
+          "Peer  review"
+        ],
+        [
+          "enter",
+          "Peer  review"
+        ],
+        [
+          "complete",
+          7
+        ],
+        [
+          "complete",
+          6
+        ],
+        [
+          "undo",
+          6
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "undo",
+          4
+        ],
+        [
+          "click",
+          ""
+        ],
+        [
+          "undo",
+          7
+        ],
+        [
+          "complete",
+          2
+        ],
+        [
+          "complete",
+          1
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "seed": 51423,
+      "actions_verified": 35,
+      "counts": {
+        "invalid submission": 5,
+        "add": 10,
+        "add with repeated title": 7,
+        "complete": 11,
+        "undo": 9
+      },
+      "trace": [
+        [
+          "enter",
+          "   "
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "enter",
+          "  Plan  "
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "enter",
+          "Plan"
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "click",
+          "   "
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "complete",
+          2
+        ],
+        [
+          "complete",
+          1
+        ],
+        [
+          "enter",
+          " "
+        ],
+        [
+          "complete",
+          3
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "undo",
+          2
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "click",
+          "R"
+        ],
+        [
+          "click",
+          "Plan"
+        ],
+        [
+          "enter",
+          "  Café  "
+        ],
+        [
+          "undo",
+          1
+        ],
+        [
+          "undo",
+          0
+        ],
+        [
+          "undo",
+          3
+        ],
+        [
+          "enter",
+          "  Café  "
+        ],
+        [
+          "click",
+          ""
+        ],
+        [
+          "complete",
+          0
+        ],
+        [
+          "complete",
+          7
+        ],
+        [
+          "enter",
+          ""
+        ],
+        [
+          "complete",
+          3
+        ],
+        [
+          "enter",
+          "  Café  "
+        ],
+        [
+          "undo",
+          3
+        ],
+        [
+          "enter",
+          "  Plan  "
+        ]
+      ],
+      "status": "PASS"
+    }
+  ]
+}

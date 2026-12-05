@@ -1,6 +1,6 @@
 # Partner contributions and review record
 
-**Team:** José Antonio Horta Herrera ([@josehorta21](https://github.com/josehorta21)) and Nha ([@nhapham03](https://github.com/nhapham03)).
+**Team:** José Antonio Horta Herrera ([@josehorta21](https://github.com/josehorta21)) and Nha Pham ([@nhapham03](https://github.com/nhapham03)).
 
 The AI-assisted QA [pull request #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) was opened under José's GitHub account. GitHub sent a collaborator invitation to Nha. The invitation and automated test output establish the starting point for teamwork.
 
@@ -8,8 +8,8 @@ The [April development commit](https://github.com/josehorta21/Assignment-TaskMan
 
 | Team member | Proposed hands-on contribution | Evidence to add after participation |
 | --- | --- | --- |
-| José | Inspect the ID fix against the original source, confirm row independence on his Mac, and explain how the clock fixture works. Review Nha's PR and revise the final assessment using her results. | His dated observations, browser version, a personally authored commit or PR update, and link to his review. |
-| Nha | Independently review the Enter handler and execute BB-10 with a physical IME. Add a new case such as a canceled composition followed by editing and ordinary Enter, with an explicit oracle. Update the test documentation and corresponding slide from her own findings. | Her case design, actual result, environment, commits, PR, and review of the original QA changes. |
+| José Antonio Horta Herrera | Inspect the ID fix against the original source, confirm row independence on his Mac, and explain how the clock fixture works. Review Nha's PR and revise the final assessment using her results. | His dated observations, browser version, a personally authored commit or PR update, and link to his review. |
+| Nha Pham | Independently review the Enter handler and execute BB-10 with a physical IME. Add a new case such as a canceled composition followed by editing and ordinary Enter, with an explicit oracle. Update the test documentation and corresponding slide from her own findings. | Her case design, actual result, environment, commits, PR, and review of the original QA changes. |
 | Both | Rehearse and deliver the paired demo. Each person operates the app or test runner and explains one finding. Agree on remaining limits before submission. | Presentation date, final slides, and the agreed quality decision. |
 
 ### Suggested independent IME check
@@ -22,5 +22,5 @@ José and Nha can each branch from the QA changes, commit their own observations
 
 | Member | Date | Commit or PR | Independent test or document change | Review or demo evidence |
 | --- | --- | --- | --- | --- |
-| José | Pending student verification | Pending personal follow-up | Pending | Pending |
-| Nha | Pending student verification | Pending personal follow-up | Pending | Pending |
+| José Antonio Horta Herrera | Pending student verification | Pending personal follow-up | Pending | Pending |
+| Nha Pham | Pending student verification | Pending personal follow-up | Pending | Pending |

@@ -1,5 +1,7 @@
 # Black-box test design and execution
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 Ten cases exercise the Task Manager through its public page. The oracle checks the input text, empty message, ordered titles, status and action of each row, and the completion summary. Each case starts in a fresh Chromium browser context. The baseline passed 8 of 10. The corrected build passed all 10.
 
 ## Input partitions and boundary values
@@ -92,3 +94,26 @@ The same ten case definitions ran against the original production build in Firef
 | Firefox 153 | [8/10](evidence/firefox-baseline.json) | [10/10](evidence/firefox-final.json) |
 
 Run `python -m playwright install firefox` and then `python qa/black-box.py --browser firefox` against the local application. [Full verification command](../README.md#run-the-full-check)
+
+## Expanded workspace
+
+The expanded application adds twelve scenarios, each executed against a production build in a fresh browser context. Chromium and Firefox each passed 12/12 with 44 recorded checkpoints per engine. The reports include each checkpoint's expected and observed values. The two-tab tests open a second page inside the same context so the pages share their origin and storage.
+
+| ID | Workflow | Decisive check |
+| --- | --- | --- |
+| WF-01 | Rename, complete and reload | The order, trimmed titles, status per row and global progress survive. |
+| WF-02 | Save and cancel edits | A blank draft stays editable with an error. Escape and Cancel discard drafts. A one-character title saves and focus returns to Edit. |
+| WF-03 | Rename during text composition | Composition Enter and Escape preserve the draft. Ordinary Enter saves the selected Japanese text once. |
+| WF-04 | Toggle in a filtered list | The last completed task disappears from that view. Global counts and progress still include all three tasks. |
+| WF-05 | Delete the middle row and add a task before undoing | Undo restores the completed row between its original neighbors. The restored order survives reload. |
+| WF-06 | Rename one duplicate and delete twice | The other duplicate retains its state. Undo restores only the most recent deletion. |
+| WF-07 | Use the keyboard at 320 CSS pixels | Tab reaches Edit. The editor fits the viewport. Escape restores keyboard focus and the title. |
+| WF-08 | Change a task in two open tabs | Creation, completion and deletion propagate across the open tabs. |
+| WF-09 | Open a workspace containing unreadable saved data | The user sees a storage warning and can edit in memory. The existing stored bytes survive untouched. |
+| WF-10 | Submit from two tabs while the shared browser lock is held | Both submissions survive release of the lock. Completing one preserves the other task's status. |
+| WF-11 | Delete a task that is being edited in another tab | The old draft closes and a subsequently created task keeps its own title. |
+| WF-12 | Add from the Completed filter | The selected filter stays in place. A visible notice leads to the new task in Pending. |
+
+Against a running production build, execute `python qa/workspace-journeys.py --browser chromium` or `python qa/workspace-journeys.py --browser firefox`. Add `--case WF-05` for the recoverable-deletion demonstration. WF-03 uses synthetic browser composition events. WF-09 seeds an unreadable storage entry and WF-10 controls lock timing to make the recovery and concurrency conditions reproducible.
+
+[Chromium observations](evidence/workspace-chromium.json) · [Firefox observations](evidence/workspace-firefox.json) · [Current release assessment](workspace-release.md)

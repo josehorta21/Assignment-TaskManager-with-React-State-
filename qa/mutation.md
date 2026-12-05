@@ -1,5 +1,7 @@
 # Would the tests catch a regression?
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 The reference build passed all nine component tests. The same suite detected **7 of 7 deliberately introduced faults** in `src/TaskManager.jsx`. Each run changed a single behavior in an isolated copy of the corrected application. These experiments examine the strength of the test assertions and do not add to the count of defects found in the application.
 
 | Mutant | Fault introduced | Test that failed | Observed mismatch |

@@ -1,5 +1,7 @@
 # Model-based browser testing
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 A user can enter the same title twice and complete either row independently. A completion count alone could look correct even if the app changed the wrong row. The model compares the entire ordered task list after every action in a sequence.
 
 ## Design

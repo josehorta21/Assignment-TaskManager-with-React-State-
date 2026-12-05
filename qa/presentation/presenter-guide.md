@@ -1,8 +1,8 @@
 # Presenting “One click completed two tasks”
 
-Open the [editable PowerPoint](task-manager-testing.pptx) to revise the slides and speaker notes. The [PDF](task-manager-testing.pdf) is ready to project. For keyboard navigation, download and open the [standalone HTML slides](task-manager-testing.html). Arrow keys move one slide, Home jumps to the cover and End opens the quality assessment.
+Open the [editable PowerPoint](task-manager-testing.pptx) to revise the slides and speaker notes. The [PDF](task-manager-testing.pdf) is ready to project. For keyboard navigation, download and open the [standalone HTML slides](task-manager-testing.html). Arrow keys move one slide, Home jumps to the cover and End opens the current release on slide 12.
 
-The cues below are suggested speaking roles for José and Nha. Each partner should add an observation from their own run and link it in the [contribution record](../contributions.md). Allow about eight minutes, including the live test.
+The suggested presenters are **José Antonio Horta Herrera and Nha Pham**. Slides 1–9 and 11 report the original audit. Slide 10 demonstrates its regression in the current application, and slide 12 covers the expanded release. Each partner should add an observation from their own run and link it in the [contribution record](../contributions.md). Allow about eight minutes, including the live test.
 
 ## Before class
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open the local address printed by Vite. If port 5173 is busy, choose a free port and use it consistently. Have the [original browser capture](../evidence/black-box-collision-baseline.png), [component](../../src/TaskManager.jsx) and [WB-06 test](../../tests/TaskManager.test.jsx) open in neighboring tabs. Leave the second terminal at the repository root, ready for Nha. For a remote demonstration, arrange the handoff so both people can operate their part.
+Open the local address printed by Vite in a new private browser context with an empty task list. Keep that window open through the demonstration so the refreshed page uses the same local store. If port 5173 is busy, choose a free port and use it consistently. Have the [original browser capture](../evidence/black-box-collision-baseline.png), [component](../../src/TaskManager.jsx) and [WB-06 test](../../tests/TaskManager.test.jsx) open in neighboring tabs. Leave the second terminal at the repository root, ready for Nha. For a remote demonstration, arrange the handoff so both people can operate their part.
 
 ## Speaking cues
 
@@ -30,10 +30,11 @@ Open the local address printed by Vite. If port 5173 is busy, choose a free port
 | 9. Three prompts changed the test design | Nha | Read the short quote, then pick one real decision. The timestamp prompt led to a fixed clock and a session-local counter. Random IDs added a global-uniqueness requirement the app did not need. Complete prompts and decisions are in [the AI record](../ai-use.md). |
 | 10. Run the confirmation live | Both | Use the steps below. José operates the app, then Nha runs and explains the test. |
 | 11. Four findings passed confirmation | Both | José reads the before-and-after totals by suite. Nha distinguishes what still requires direct verification, including Safari, screen readers and native input methods. The automated heading-contrast result over a gradient also remains inconclusive. |
+| 12. Tasks now survive a reload | Both | José identifies the current running build. Nha demonstrates a saved edit, a status filter, and Delete followed by Undo deletion. Report the current release separately: its 12 workspace journeys passed in Chromium and again in Firefox. The audit totals stay on slide 11. |
 
 ## Live demonstration
 
-1. **José operates the corrected application.** Reload the page. Add `Outline` using Add Task, then type `Slides` and press Enter. Click Complete on **Slides**. Point to **Outline / Pending**, **Slides / Completed** and **1 of 2 tasks completed**. A fresh page load clears the session-local list.
+1. **José operates the current application.** Start from the empty private browser context. Add `Outline` using Add Task, then type `Slides` and press Enter. Click Complete on **Slides**. Point to **Outline / Pending**, **Slides / Completed** and **1 of 2 tasks completed**. Keep this private window open. Refreshing it preserves the saved list.
 2. **José shows the recorded defect.** Open the [original BB-09 capture](../evidence/black-box-collision-baseline.png). The controlled browser clock had returned the same time for both additions. Completing Slides updated both rows. Compare with the [corrected capture](../evidence/black-box-collision-final.png), taken under the same condition.
 3. **Nha executes the confirmation test** in the second terminal.
 
@@ -41,13 +42,15 @@ Open the local address printed by Vite. If port 5173 is busy, choose a free port
    npm test -- -t WB-06
    ```
 
-   Expect **one test passed**. The name filter skips the other eight cases. Open WB-06 and point to the clock stub and the two per-row assertions. WB-06 clicks the **first** row, while BB-09 clicked the **second** row. Both expose a loss of row independence if IDs collide.
-4. **Nha demonstrates the correction.** Show `id: nextTaskId.current` and the increment after an accepted add. Return to the browser, click Undo on Slides, and read **0 of 2 tasks completed**. Finish with the quality assessment on slide 11.
+   Expect **one selected test to pass**. Vitest skips the other cases because their names do not match WB-06. Open WB-06 and point to the clock stub and the two per-row assertions. WB-06 clicks the **first** row, while BB-09 clicked the **second** row. Both expose a loss of row independence if IDs collide.
+4. **Nha connects the regression to the current code.** In the [component](../../src/TaskManager.jsx), show `id: allocateId()` in the add handler. Open [the persistent task store](../../src/usePersistentTasks.js) to see how it checks the last allocated ID and the saved list. The original fix used a per-instance counter. The expanded release retains the allocation history across reloads.
+5. **Both presenters show the release.** José gives the earlier audit result on slide 11. On slide 12 Nha edits **Slides** to **Rehearse slides** using **Edit** and **Save**, selects **Completed** to isolate it, then refreshes the same page. The default view may show all rows again. Verify that **Rehearse slides** is still completed and **Outline** is pending. Click **Delete** on Outline, then **Undo deletion**. Confirm that the row returns. This example demonstrates browser-local persistence; the team can report its own result after rehearsal.
 
 ## Evidence for questions
 
 | If someone asks… | Evidence to show |
 | --- | --- |
+| What backs the current release? | [Chromium workspace runs](../evidence/workspace-chromium.json) and [Firefox workspace runs](../evidence/workspace-firefox.json). Each suite records its expected and observed checkpoints. The separate [Vitest run](../evidence/upgrade-white-box.txt) passed all 39 component and storage tests. |
 | Which exact code and browser action caused each defect? | [Defect register](../defects.md) with the expected result, actual result, correction and retest |
 | Did the suite detect intentional mistakes? | [Mutation study](../mutation.md) with all seven changes and the assertions that detected them |
 | Which action sequences ran? | [State-model evidence](../state-model.md) with the three seeds and replay command |

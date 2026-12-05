@@ -31,3 +31,15 @@ git show 2fd99fe9c6d09f6c7e5fb36756bca241d5368754:src/TaskManager.jsx |
   ./node_modules/.bin/eslint --stdin --stdin-filename src/TaskManager.jsx --max-warnings=0
 npm run lint
 ```
+
+## Current review of persistence and cross-tab edits
+
+This AI-assisted review traced the upgraded component and its storage hook. José and Nha’s own code reviews can be recorded in their pull requests.
+
+| Source location | Finding from the current source | Confirmation |
+| --- | --- | --- |
+| `readSavedTasks` and `usePersistentTasks` in [usePersistentTasks.js](../src/usePersistentTasks.js) | Loading performs no writes. An unreadable or unsupported record keeps its original bytes. A failed write keeps the edited list in memory and sets the flag that displays the storage warning. | PS-02a–c, PS-04, PS-05 and WB-23 |
+| `setTasks`, its `allocateId` callback and `addTask` | With Web Locks, each change reads the latest stored list, applies the update and writes inside one lock. The highest issued ID survives deletion and reload. A delayed storage notification rereads the live key. Simultaneous writes lack that cross-tab guarantee when locks are unavailable. | PS-06, PS-07, PS-10 and PS-11 |
+| `toggleTaskCompletion`, `removeTask` and `restoreTask` in [TaskManager.jsx](../src/TaskManager.jsx) | A stale **Complete** click requests the completed state for its row. Deletion captures the row and neighbors from the revision actually updated. Undo uses a surviving neighbor to restore position and keeps a remotely updated title. | WB-14, WB-21 and WB-24 |
+
+ESLint 9.39.1 reported **zero errors and zero warnings** across the four production JavaScript and JSX files with `npm run lint`. Run the focused behavioral checks with `npm test -- tests/Persistence.test.jsx tests/TaskManager.upgrade.test.jsx`. [Persistence tests](../tests/Persistence.test.jsx) · [Component regressions](../tests/TaskManager.upgrade.test.jsx)

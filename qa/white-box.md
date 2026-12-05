@@ -1,5 +1,7 @@
 # White-box testing
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 The test suite mounts the real React application in jsdom and exercises the event handlers and state updates in `src/TaskManager.jsx`. The paths were selected from the guard in `addTask`, keyboard dispatch, the matching and nonmatching arms of the completion update, the list renderer, and the progress counter. Each case starts with a fresh mount. Only the clock is controlled in the two identity-related cases.
 
 ## Reproduce the results

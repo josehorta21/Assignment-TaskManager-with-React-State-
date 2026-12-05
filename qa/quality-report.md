@@ -1,6 +1,8 @@
 # Final technical assessment
 
-**Decision.** The QA branch is ready to demonstrate. The two functional regression cases failed on the original application in Chromium and Firefox, then passed with the corrections. Two additional defects affected people reading task controls or using a narrow phone. Both have measured before-and-after evidence. Team sign-off and native keyboard verification remain open.
+**Decision.** The audited version passed its technical demonstration criteria. The two functional regression cases failed on the original application in Chromium and Firefox, then passed with the corrections. Two additional defects affected people reading task controls or using a narrow phone. Both have measured before-and-after evidence. Team sign-off and native keyboard verification remain open.
+
+The results below describe the [corrected audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned application, including editing, persistent tasks and recoverable deletion, see the [workspace release assessment](workspace-release.md).
 
 ## Findings that changed the application
 

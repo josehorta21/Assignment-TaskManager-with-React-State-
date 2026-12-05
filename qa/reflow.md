@@ -1,5 +1,7 @@
 # Mobile reflow and D-03
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 A user at 320 CSS pixels could add a task only with a partially clipped input and Add Task button. The original page measured 372 pixels wide. The corrected page fits the 320-pixel viewport, including both controls and both row actions.
 
 ## Design and execution

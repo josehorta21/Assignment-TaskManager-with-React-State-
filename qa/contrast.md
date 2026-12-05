@@ -1,5 +1,7 @@
 # D-04 · Task status and action text are hard to distinguish from their backgrounds
 
+This report records the [original audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned study workspace, see the [current verification and evidence](workspace-release.md).
+
 | Field | Record |
 | --- | --- |
 | Related test | `qa/contrast.py` opens the app in Chromium and runs axe-core's `color-contrast` rule before and after adding and completing a task. |
