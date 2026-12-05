@@ -1,64 +1,57 @@
-# Presenting Task Manager
+# Presenting “One click completed two tasks”
 
-Open [the slides](task-manager-testing.pdf) or download and open [the HTML presentation](task-manager-testing.html) in a browser. The HTML includes the images and works offline. Use the arrow keys to move, Home for the cover and End for the conclusion. Update the HTML with the team's final observations, then print it to PDF in landscape with backgrounds enabled, margins disabled, and browser headers and footers off.
+Open the [editable PowerPoint](task-manager-testing.pptx) to revise the slides and speaker notes. The [PDF](task-manager-testing.pdf) is ready to project. For keyboard navigation, download and open the [standalone HTML slides](task-manager-testing.html). Arrow keys move one slide, Home jumps to the cover and End opens the quality assessment.
 
-The roles below are a suggested rehearsal plan. Both partners should replace the cues with observations from their own testing and record their work in [the contribution summary](../contributions.md). Allow around eight minutes for a full rehearsal, depending on the discussion.
+The cues below are suggested speaking roles for José and Nha. Each partner should add an observation from their own run and link it in the [contribution record](../contributions.md). Allow about eight minutes, including the live test.
 
-## Prepare the live demo
+## Before class
 
-Use the QA version of the repository that contains this guide, Node.js 22 or 24 and two terminals open at the repository root. Install dependencies before class.
+Use the QA branch that contains this guide and Node.js 22 or 24. Open two terminals at the repository root. Install dependencies and start the app before presenting.
 
 ```sh
 npm ci
-```
-
-In the first terminal, start the application on a fixed loopback port. Open the address Vite prints. If the port is already occupied, stop the other local process or choose another port consistently.
-
-```sh
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Set aside a browser tab with [the original browser failure](../evidence/black-box-collision-baseline.png), the source of [the confirmation test](../../tests/TaskManager.test.jsx) at WB-06, and [the corrected component](../../src/TaskManager.jsx) at `nextTaskId`. If both partners present remotely, arrange screen sharing so each can operate either the application or the test runner. A fresh page load clears tasks in this application.
+Open the local address printed by Vite. If port 5173 is busy, choose a free port and use it consistently. Have the [original browser capture](../evidence/black-box-collision-baseline.png), [component](../../src/TaskManager.jsx) and [WB-06 test](../../tests/TaskManager.test.jsx) open in neighboring tabs. Leave the second terminal at the repository root, ready for Nha. For a remote demonstration, arrange the handoff so both people can operate their part.
 
 ## Speaking cues
 
-| Slide | Speaker | Suggested cue |
+| Slide | Speaker | What the audience should see or hear |
 | --- | --- | --- |
-| 1. Task Manager | José | “This is a React application from an earlier assignment. Its main promise is easy to state. When I complete a task, only that task should change.” |
-| 2. Test plan | José | Explain why the neighboring row matters. A tester who checks only that a click did *something* could miss an incorrect update. The original commit and predefined expectations made before-and-after comparisons possible. |
-| 3. Black-box design | Nha | Compare three spaces with one visible character. Explain why the field can have a positive raw length and still be an empty title after trimming. Then name the two independent observations during a toggle: row status and total. |
-| 4. D-01 | José | Point to Outline in both browser crops. BB-09 controls the clock and clicks Slides. The baseline updated both rows because both IDs were equal. Explain how allocating one ID per successful add removes the dependency on time. |
-| 5. D-02 | Nha | Explain why Enter can mean “accept this text candidate.” In the original, the first Enter already added a task. The corrected handler checks the composition flag or processing key code and waits for a separate submission. Discuss any native IME evidence the team adds before presenting. |
-| 6. Mobile usability | Nha | Point to the left edge of the title field in the 320 px captures. Compare the 52 px overflow at a 320 px viewport with the corrected 320 px width. Explain that readable button text required a separate contrast test. The ratios on the slide apply to the Complete button. |
-| 7. Code and coverage | José | Walk through the guard, match/nonmatch branch and list traversal. The middle-row case visits both matching and nonmatching entries. The coverage denominator contains App.jsx and TaskManager.jsx. Source inspection identified the need for a focused ESLint rule. |
-| 8. Test strength | Nha | Explain how M04 deliberately reintroduced clock-based IDs in an isolated copy. WB-06 failed as expected. Then contrast that experiment with the reference model, which predicted every row and the total after 105 mixed actions. Seven handpicked mutants and three seeds bound those claims. |
-| 9. AI-assisted testing | Nha | Pick a prompt from [the AI record](../ai-use.md). Describe a suggestion that was kept, changed or rejected, and point to the browser or V8 evidence that supports the decision. |
-| 10. Live demo | Both | Follow the sequence below. Each partner operates the app or the runner and explains the observation. |
-| 11. Assessment | Both | José compares the Chromium and Firefox functional results. The original failed the same two cases in both browsers. Nha explains the tested reflow and contrast scope, then shares any independent physical-input check she has personally executed and documented. |
+| 1. One click completed two tasks | José | Ask the audience to predict what happens to Outline after clicking Complete on Slides. Introduce Task Manager as an app from an earlier React assignment. |
+| 2. What should one click change? | José | Give the test oracle in one sentence. “After I click Complete, the selected row should change, the other row should stay pending, and the count should increase by one.” Explain why the original commit matters when reproducing a defect. |
+| 3. When does text become a task? | Nha | Point to 0 and 1. Three typed spaces still leave zero characters after trimming. A single “A” crosses the boundary. Show how the decision table distinguishes ordinary Enter from composition, and how Complete and Undo form a state transition. |
+| 4. Watch the untouched row | José | Point to Outline on each side. Both versions added the same two titles with the clock fixed. BB-09 clicked Slides. The baseline completed both rows because two equal IDs matched the update. The corrected counter identifies each row independently. |
+| 5. Enter has two jobs | Nha | Ask, “Am I finished choosing a word, or am I finished creating a task?” The first Enter can confirm an IME candidate. In BB-10 the draft remains editable until the second Enter. State that these were simulated events, then mention any physical-input result you personally added. |
+| 6. The form spilled past the screen | Nha | Use the two images at equal scale, then the magnified Add Task detail. At a 320 px viewport the 372 px document created 52 px of horizontal overflow. The button’s right edge was 19.52 px past the viewport. Cite the separate contrast result for Complete text, from 2.87:1 to 5.88:1 against a 4.5:1 target. |
+| 7. What did coverage actually measure? | José | Explain that source inspection traced the handlers before the team-specific lint rule was added. The recorded review was AI-assisted. Name the V8 denominator, App.jsx and TaskManager.jsx. A middle-row toggle traversed three records and took both ID-match outcomes. |
+| 8. Would a bad change be caught? | Nha | Point left for mutation testing. Restoring the clock-based ID in a temporary copy broke WB-06 again. Point right for the independent model. After each of 105 mixed operations, the browser matched its expected ordered rows, labels, draft and total. |
+| 9. Three prompts changed the test design | Nha | Read the short quote, then pick one real decision. The timestamp prompt led to a fixed clock and a session-local counter. Random IDs added a global-uniqueness requirement the app did not need. Complete prompts and decisions are in [the AI record](../ai-use.md). |
+| 10. Run the confirmation live | Both | Use the steps below. José operates the app, then Nha runs and explains the test. |
+| 11. Four findings passed confirmation | Both | José reads the before-and-after totals by suite. Nha distinguishes what still requires direct verification, including Safari, screen readers and native input methods. The automated heading-contrast result over a gradient also remains inconclusive. |
 
-## Live sequence
+## Live demonstration
 
-1. **José operates the app.** Reload the local page and add `Outline` with the button. Add `Slides` with Enter. Click Complete on **Slides**. Read the two statuses and the summary: Outline pending, Slides completed, 1 of 2. This shows normal use.
-2. **José opens the saved baseline capture.** Explain the special setup used in BB-09. The browser clock returned the same time for both additions. With the original code, clicking Slides completed both rows. Compare the [original](../evidence/black-box-collision-baseline.png) and [corrected](../evidence/black-box-collision-final.png) browser captures. These are recorded results.
-3. **Nha executes the confirmation test live** in the second terminal.
+1. **José operates the corrected application.** Reload the page. Add `Outline` using Add Task, then type `Slides` and press Enter. Click Complete on **Slides**. Point to **Outline / Pending**, **Slides / Completed** and **1 of 2 tasks completed**. A fresh page load clears the session-local list.
+2. **José shows the recorded defect.** Open the [original BB-09 capture](../evidence/black-box-collision-baseline.png). The controlled browser clock had returned the same time for both additions. Completing Slides updated both rows. Compare with the [corrected capture](../evidence/black-box-collision-final.png), taken under the same condition.
+3. **Nha executes the confirmation test** in the second terminal.
 
    ```sh
    npm test -- -t WB-06
    ```
 
-   The filtered run should show **one test passed**. Other cases are skipped by this name filter. Open WB-06 and point to the two independent assertions. This component test toggles the **first** row, while BB-09 toggles the **second**. Both check that the neighboring row stays pending when the clock repeats.
-4. **Nha shows the correction and returns to the app.** In the component, find `id: nextTaskId.current` and the increment after task construction. Click Undo on Slides and confirm the summary returns to 0 of 2. End on slide 11.
+   Expect **one test passed**. The name filter skips the other eight cases. Open WB-06 and point to the clock stub and the two per-row assertions. WB-06 clicks the **first** row, while BB-09 clicked the **second** row. Both expose a loss of row independence if IDs collide.
+4. **Nha demonstrates the correction.** Show `id: nextTaskId.current` and the increment after an accepted add. Return to the browser, click Undo on Slides, and read **0 of 2 tasks completed**. Finish with the quality assessment on slide 11.
 
-For questions about the two failure mechanisms, open [the defect reports](../defects.md). For a full rerun of the nine component cases, run `npm run coverage` and show the [per-file summary](../evidence/coverage/summary.txt).
+## Evidence for questions
 
-If the presentation device cannot run a live command, show the [original test output](../evidence/white-box-baseline.txt) and [corrected test output](../evidence/white-box-final.txt) alongside the two saved browser captures. Identify those as recorded evidence, and arrange a live rerun to meet the demonstration requirement.
-
-
-## Evidence for discussion
-
-| If the class asks about… | Show… |
+| If someone asks… | Evidence to show |
 | --- | --- |
-| Why coverage alone is insufficient | [Mutation results](../mutation.md). Every proposed change has an ID and killing test. They are deliberate temporary changes rather than new defects found in the app. |
-| Why repeated actions matter | [Model-based checks](../state-model.md). The selected seeds include duplicate titles and mixed adds, completions and undos. The recorded JSON preserves the steps for each seed. |
-| Which viewport sizes and controls were checked | [Reflow study](../reflow.md). Six widths from 320 to 1280 CSS px were each tested with an empty list, ordinary titles and long titles. |
-| What the contrast result establishes | [Corrected contrast measurements](../evidence/contrast-final.json). Discuss the tested text, control state, theme and browser. Axe marked the heading over a gradient inconclusive. See [the contrast assessment](../contrast.md) for the separate screenshot samples and remaining checks. |
+| Which exact code and browser action caused each defect? | [Defect register](../defects.md) with the expected result, actual result, correction and retest |
+| Did the suite detect intentional mistakes? | [Mutation study](../mutation.md) with all seven changes and the assertions that detected them |
+| Which action sequences ran? | [State-model evidence](../state-model.md) with the three seeds and replay command |
+| Which widths and page states were tested? | [Reflow study](../reflow.md) with six widths, three page states and exact element coordinates |
+| Did every accessibility question receive a definitive answer? | [Contrast assessment](../contrast.md) with measured states, gradient evidence and the outstanding heading check |
+
+If live execution fails, identify the [original test output](../evidence/white-box-baseline.txt), [corrected test output](../evidence/white-box-final.txt) and browser screenshots as recorded evidence. Arrange a live rerun to satisfy the demonstration requirement.

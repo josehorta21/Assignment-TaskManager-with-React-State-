@@ -67,7 +67,7 @@ The runner builds the app, serves the production assets on a temporary local por
 | Code coverage | [Coverage summary](qa/evidence/coverage/summary.txt) · [LCOV report](qa/evidence/coverage/lcov.info) |
 | Defect management | [Four tracked defects with repro steps, severity and confirmations](qa/defects.md) |
 | Focused AI use | [Three complete prompts, decisions and verification](qa/ai-use.md) |
-| Assessment and presentation | [Quality report](qa/quality-report.md) · [Slides (PDF)](qa/presentation/task-manager-testing.pdf) · [Slides (HTML)](qa/presentation/task-manager-testing.html) |
+| Assessment and presentation | [Quality report](qa/quality-report.md) · [Editable PowerPoint](qa/presentation/task-manager-testing.pptx) · [Classroom PDF](qa/presentation/task-manager-testing.pdf) · [Offline presentation](qa/presentation/task-manager-testing.html) |
 | Team participation and demonstration | [Partner contribution record](qa/contributions.md) · [Live demo guide](qa/presentation/presenter-guide.md) |
 
 ## Application structure
