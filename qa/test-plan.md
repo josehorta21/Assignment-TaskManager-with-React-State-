@@ -13,12 +13,16 @@ Can two people trust the task list to count and update exactly the rows they sel
 | R3 | Complete and Undo update only the selected row. Duplicate titles and adjacent submissions remain distinct. | The application marks work done that the user never completed. |
 | R4 | The summary reflects the exact number of completed rows and the current total. | The summary misrepresents progress. |
 | R5 | Enter used to confirm text during input-method composition preserves the draft. A separate deliberate submit adds the task. | Choosing a text candidate prematurely submits unfinished text. |
+| R6 | Entry controls and row actions fit within the tested viewports from 320 through 1280 CSS px, with ordinary or long text. | A phone user must scroll horizontally or loses access to part of a control. |
+| R7 | Selected normal-size task labels and action text reach a 4.5:1 contrast ratio in the tested states. | Users may struggle to read the task status or available action. |
 
-R1–R4 derive from the original README and the visible interface. R5 is a usability acceptance criterion introduced in this review. The scope ends at session-local input, list behavior and the completion summary. There is no persistence, account service or external API in the original feature. Cross-browser compatibility and a physical input-method check require separate evidence.
+R1–R4 derive from the original README and the visible interface. R5–R7 are usability acceptance criteria introduced during QA. The scope ends at session-local input, list behavior and the completion summary. There is no persistence, account service or external API in the original feature. The functional comparison covers Chromium and Firefox. OS-level input behavior requires an independent physical input-method check.
+
+R6 uses 320 CSS pixels as the narrow vertical-layout reference. R7 uses the 4.5:1 criterion for the selected normal-size text. The experiments measure a defined subset of the app. [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [W3C text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ## Environment and tools
 
-Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright controls Chromium for the browser cases. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. A Mac with a configured physical input method is the proposed independent partner check.
+Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright drives Chromium and Firefox for functional checks. The extended Chromium suite measures mobile layout and text contrast, including axe-core findings and sampled gradient backgrounds. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. A Mac with a configured physical input method is the proposed independent partner check.
 
 ## Execution order
 
@@ -26,7 +30,8 @@ Use a clean checkout and install the locked JavaScript dependencies with `npm ci
 2. Design title partitions, a lower-boundary set and state transitions. Run the same public-interface cases against the original and corrected app. Keep both reports.
 3. Exercise internal branches and zero, one and multiple loop iterations. Link each defect to the failing test or inspection and a confirmation test. Compare coverage against the actual source denominator.
 4. Apply small fixes, rerun the behavioral cases, the static check and the production build. Review actual rows and counters as well as pass totals.
-5. Have each partner independently verify part of the work, contribute a pull request and sign off on the assessment. Both operate the demonstration.
+5. Compare the app with an independent ordered-row model after each seeded action. Reintroduce seven chosen faults in isolated copies to challenge the strength of the test assertions. Run the browser checks against production assets and run the component tests and mutations against source in continuous integration.
+6. Have each partner independently verify part of the work, contribute a pull request and sign off on the assessment. Both operate the demonstration.
 
 ## Risks and controls
 
@@ -42,7 +47,7 @@ Use a clean checkout and install the locked JavaScript dependencies with `npm ci
 
 **Entry.** The baseline is identifiable, the app renders from its lockfile, and an observer can add a task from the browser. Fix confirmation starts only after capturing an original failure or a specific source finding.
 
-**Technical exit.** At least six designed browser cases and four internal automated cases execute. The report identifies statements, branches and applicable loops. Both defect records have a disposition and a repeatable confirmation. Lint and build results are recorded. Any known failure is named in the final assessment.
+**Technical exit.** At least six designed browser cases and four internal automated cases execute. The report identifies statements, branches and applicable loops. Every reported defect has a disposition and a repeatable confirmation. Lint and build results are recorded. Any known failure is named in the final assessment.
 
 **Team exit.** Each student reviews source, testing or documentation with a recorded outcome, contributes commits and a pull request, and takes a speaking and operating role. Before claiming completion, update the [contribution record](contributions.md) with dated evidence from both students.
 

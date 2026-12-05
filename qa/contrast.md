@@ -62,4 +62,6 @@ npm ci
 npm run dev -- --port 5174 --strictPort
 ```
 
-Run the **corrected checkout's** test runner against `http://127.0.0.1:5174`. Supply `--label baseline --output /tmp/contrast-baseline.json`. A failed contrast assertion produces exit code 1. Incomplete axe checks are reported separately and do not cause an exit-code failure. Use `--browser-executable` for an existing Chromium binary.
+Run the **corrected checkout's** test runner against `http://127.0.0.1:5174`. Supply `--label baseline --output /tmp/contrast-baseline.json`. A failed contrast assertion or missing required measurement produces exit code 1. The textbox must receive an affirmative axe result. When a row exists, its title, status and toggle must also pass both the default and toggle-hover scans. Only the heading and the two separately sampled gradient labels may return the documented background-gradient indeterminacy. Both gradient labels require passing pixel samples. Use `--browser-executable` for an existing Chromium binary.
+
+**Gate check.** In a disposable copy of the corrected app, giving only the hovered toggle a dark gradient made axe return an incomplete result. The runner exited with code 1 for both the pending and completed hover scans, identifying the missing affirmative toggle result. The unmodified app passed all three states.

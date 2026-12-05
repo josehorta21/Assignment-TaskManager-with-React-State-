@@ -1,6 +1,15 @@
 # Defect register
 
-Both defects were observed on the original React application at commit `2fd99fe9c6d09f6c7e5fb36756bca241d5368754`. Each confirmation uses the same stimulus and expected behavior as the original failing test. The reports describe the browser conditions explicitly so another reviewer can reproduce them.
+D-01 and D-02 were observed on the original React application at commit `2fd99fe9c6d09f6c7e5fb36756bca241d5368754`. Each confirmation uses the same stimulus and expected behavior as the original failing test. The reports describe the browser conditions explicitly so another reviewer can reproduce them.
+
+| ID | Tracked issue | Baseline | Confirmation evidence |
+| --- | --- | --- | --- |
+| D-01 | [#2 · Row identity](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/2) | Development version | BB-09, WB-06 |
+| D-02 | [#3 · Keyboard composition](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/3) | Development version | BB-10, WB-07, WB-09 |
+| D-03 | [#4 · Mobile layout](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/4) | First QA snapshot | [Reproduction, severity, priority and 18 confirmations](reflow.md) |
+| D-04 | [#5 · Text contrast](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/5) | First QA snapshot | [Reproduction, severity, priority and contrast measurements](contrast.md) |
+
+All four fixes passed the documented tests on the QA branch. [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) tracks integration into main.
 
 ## D-01 · Completing one task also completes its neighbor
 

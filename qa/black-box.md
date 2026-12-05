@@ -81,3 +81,14 @@ For the live demonstration, run `python qa/black-box.py --case BB-09`. To use an
 | Corrected application | [Final JSON](evidence/black-box-final.json) | [Corrected screen](evidence/black-box-collision-final.png) |
 
 Both runs used headless Chromium 158.0.8127.0 with Python Playwright 1.62.0. The reports record the build identifier, runtime versions, execution timestamp, observed values and case status.
+
+## Firefox confirmation
+
+The same ten case definitions ran against the original production build in Firefox 153.0 and against the corrected production build. BB-09 again completed both rows on the original. BB-10 again submitted the draft at the intermediate checkpoint. The corrected app passed all ten cases. The ten scenarios are counted once per browser.
+
+| Engine | Original | Corrected |
+| --- | --- | --- |
+| Chromium 158 | [8/10](evidence/black-box-baseline.json) | [10/10](evidence/black-box-final.json) |
+| Firefox 153 | [8/10](evidence/firefox-baseline.json) | [10/10](evidence/firefox-final.json) |
+
+Run `python -m playwright install firefox` and then `python qa/black-box.py --browser firefox` against the local application. [Full verification command](../README.md#run-the-full-check)

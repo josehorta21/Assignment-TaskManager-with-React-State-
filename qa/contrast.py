@@ -16,7 +16,11 @@ AXE_RUN = """async () => {
   for (const key of ['violations', 'passes', 'incomplete', 'inapplicable']) {
     outcomes[key] = result[key].flatMap(rule => rule.nodes.map(n => {
       const check = n.any[0];
-      return {target: n.target, html: n.html, data: check?.data, message: check?.message};
+      const el = n.target.length === 1 && typeof n.target[0] === 'string'
+        ? document.querySelector(n.target[0]) : null;
+      const tmClass = el && [...el.classList].find(c => c.startsWith('tm-'));
+      return {selector: tmClass ? '.' + tmClass : null, target: n.target,
+        html: n.html, data: check?.data, message: check?.message};
     }));
   }
   return outcomes;
@@ -46,6 +50,11 @@ SAMPLES = """async ({images, selectors}) => {
   }
   return selectors.map(selector => {
     const el = document.querySelector(selector);
+    if (!el) throw Error('Missing gradient text: ' + selector);
+    for (let node = el; node; node = node.parentElement) {
+      if (getComputedStyle(node).opacity !== '1') throw Error('Translucent element: ' + selector);
+    }
+    if (!getComputedStyle(el).color.startsWith('rgb(')) throw Error('Expected opaque sRGB text: ' + selector);
     const rgb = getComputedStyle(el).color.match(/\\d+/g).map(Number);
     const fg = luminance(rgb);
     const rect = el.getBoundingClientRect();
@@ -80,6 +89,40 @@ def gradient_samples(page, selectors):
         shot = page.screenshot(style=css, animations='disabled', caret='hide')
         images.append(base64.b64encode(shot).decode('ascii'))
     return page.evaluate(SAMPLES, {'images': images, 'selectors': selectors})
+
+
+def coverage_errors(state, run):
+    gradient_targets = {'.tm-add-button', '.tm-empty' if state == 'empty' else '.tm-summary'}
+    allowed_gradients = gradient_targets | {'.tm-title'}
+    required = {'.tm-input'}
+    if state != 'empty':
+        required.update({'.tm-item-title', '.tm-status', '.tm-toggle-button'})
+
+    errors = []
+    samples = {s['selector']: s for s in run['gradientTextSamples']}
+    for target in sorted(gradient_targets):
+        sample = samples.get(target)
+        if not sample or sample['sampledPixels'] <= 0 or sample['result'] != 'PASS':
+            errors.append(f'No passing background sample for {target}')
+
+    modes = ['axe'] if state == 'empty' else ['axe', 'toggleHoverAxe']
+    for mode in modes:
+        outcomes = run.get(mode, {})
+        passed = {n['selector'] for n in outcomes.get('passes', [])}
+        gradients = set()
+        for node in outcomes.get('incomplete', []):
+            if (node['selector'] in allowed_gradients
+                    and (node['data'] or {}).get('messageKey') == 'bgGradient'):
+                gradients.add(node['selector'])
+            else:
+                errors.append(f"{mode}: unexpected incomplete result for {node['target']}")
+        for node in outcomes.get('violations', []):
+            errors.append(f"{mode}: insufficient contrast at {node['target']}")
+        for target in sorted(required - passed):
+            errors.append(f'{mode}: missing affirmative axe result for {target}')
+        for target in sorted(allowed_gradients - passed - gradients):
+            errors.append(f'{mode}: missing outcome for {target}')
+    return errors
 
 
 def main():
@@ -123,13 +166,11 @@ def main():
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     failed = False
     for state, run in runs.items():
-        issues = len(run['axe']['violations'])
-        incomplete = len(run['axe']['incomplete'])
-        hover = next((entry for key, nodes in run.get('toggleHoverAxe', {}).items()
-                     if key == 'violations' for entry in nodes if '.tm-toggle-button' in entry['target']), None)
-        gradient_fail = sum(sample['result'] == 'FAIL' for sample in run['gradientTextSamples'])
-        print(f'{state}: axe violations={issues}, incomplete={incomplete}, gradient sample failures={gradient_fail}, toggle hover violation={bool(hover)}')
-        failed |= bool(issues or gradient_fail or hover)
+        errors = coverage_errors(state, run)
+        failed |= bool(errors)
+        print(f"{state}: {'FAIL' if errors else 'PASS'}")
+        for error in errors:
+            print(f'  {error}')
     return int(failed)
 
 

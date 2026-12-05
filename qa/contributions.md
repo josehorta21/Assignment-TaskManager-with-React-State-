@@ -2,6 +2,8 @@
 
 **Team:** José Antonio Horta Herrera ([@josehorta21](https://github.com/josehorta21)) and Nha ([@nhapham03](https://github.com/nhapham03)).
 
+The AI-assisted QA [pull request #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) was opened under José's GitHub account. GitHub sent a collaborator invitation to Nha. The invitation and automated test output establish the starting point for teamwork.
+
 The [April development commit](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/commit/2fd99fe9c6d09f6c7e5fb36756bca241d5368754) documents José's earlier application. The QA branch contains an AI-assisted implementation and execution record prepared at José's request. The entries below describe work for the students to carry out and record under their own accounts. An assignment or speaking cue is not evidence of completed work.
 
 | Team member | Proposed hands-on contribution | Evidence to add after participation |
