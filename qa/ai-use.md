@@ -1,0 +1,39 @@
+# AI-assisted testing record
+
+These three focused prompts were sent to an AI reviewer during this project. They record test-design decisions and verification by the executed suites. The resulting artifacts are available for both partners to inspect and extend in their own pull requests.
+
+## 1 · Design input partitions and a row-specific oracle
+
+**Complete prompt**
+
+> The AD361 subject is a React task manager with a text input, an Add Task button, per-row Complete/Undo buttons and a completion summary. From those visible behaviors, propose equivalence partitions and boundary examples for a trimmed task title, then a short state-transition sequence that proves independence between two identically titled rows. Specify the observable oracle at each step. Do not assume a maximum length, persistence, or a backend.
+
+**Activity and context.** Black-box design based on the public controls, the title rule and two separately actionable rows. The prompt gives the visible behavior without revealing the internal ID.
+
+**Response and decision.** The reviewer proposed empty-after-trimming and nonempty partitions, the 0/1 boundary, an adjacent two-character input, and checking both row states and the count after toggles. The design accepted the 0/1 boundary, interior-spacing check and row-specific oracle. The suggested four-step sequence was split across BB-07 (Complete/Undo) and BB-08 (two equal titles). The two-character example was left out because BB-05 already covers a longer valid title. No upper limit was invented.
+
+**Verification.** Both versions passed BB-02 to BB-05, BB-07 and BB-08. The distinct same-time case BB-09 still failed on the original. It shows why a successful ordinary duplicate-title case alone cannot establish ID independence under every tested condition. [Design and observations](black-box.md)
+
+## 2 · Reproduce a suspected identity defect
+
+**Complete prompt**
+
+> Review these two lines from the existing React component for functional failure modes: a task gets `id: Date.now()` and its toggle maps all tasks whose id equals the selected id. Design a deterministic reproduction using a real browser and synthetic inputs, explain exactly what would falsify the hypothesis, and suggest a minimal fix that preserves the component’s session-only behavior. Give a reason to accept or reject a random ID generator.
+
+**Activity and context.** Static review, defect isolation and regression-test design. The prompt supplies the creation and update logic and identifies the application's lifetime.
+
+**Response and decision.** Hold the wall clock constant, add two distinguishable titles, toggle one, and check the other row. If both rows exist under that condition and only the intended one changes, the prediction is falsified. Accepted that criterion and the component-local counter. Used Playwright's fixed-time API for the browser and a Vitest clock stub for the component. Rejected a random ID and the added global-uniqueness requirement because the rows live only for the current component instance.
+
+**Verification.** BB-09 selected the second row. WB-06 selected the first. Both original tests exposed the unintended update and both passed after the correction. [D-01](defects.md#d-01--completing-one-task-also-completes-its-neighbor) · [White-box evidence](white-box.md)
+
+## 3 · Challenge the coverage claim and design a physical-input check
+
+**Complete prompt**
+
+> For an in-memory React TaskManager, our internal tests exercise statement, branch and loop paths with Vitest/jsdom. Our Chromium checks synthesize an Enter keydown with isComposing set to true. Identify what a high component coverage percentage and a passing simulated event actually establish, name the most important remaining uncertainty, and give José and Nha one concrete independent manual verification with an expected result.
+
+**Activity and context.** Coverage interpretation and final quality assessment. The reviewer knew the component test environment, the synthetic key event and the requirement for independent team participation.
+
+**Response and decision.** Accepted the distinction between executed instrumented paths and real keyboard behavior. The browser test proves what happens when the event carries the tested signal. The order in which a real OS/browser emits composition end and Enter can differ. The proposed Japanese candidate-selection sequence became a partner-run check with separate expected observations after candidate confirmation and after actual submission. Rejected any claim of physical IME compatibility until someone records that run.
+
+**Verification.** The coverage report names exactly two files. BB-10 captures the intermediate draft and the subsequent row, and WB-09 separately checks key code 229. The team record labels the physical-input result as pending. [Coverage scope](white-box.md) · [Partner verification procedure](contributions.md)
