@@ -1,23 +1,26 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import './TaskManager.css';
 
 function TaskManager() {
   // State initialized with an empty array — each task has id, title, and completed
   const [tasks, setTasks] = useState([]);
+  const nextTaskId = useRef(1);
 
   // Controlled input state for the new task title
   const [inputValue, setInputValue] = useState('');
 
   // Adds a new task to the tasks array immutably using the spread operator
   const addTask = (title) => {
-    if (!title.trim()) return;
+    const trimmedTitle = title.trim();
+    if (!trimmedTitle) return;
 
     const newTask = {
-      id: Date.now(),
-      title: title.trim(),
+      id: nextTaskId.current,
+      title: trimmedTitle,
       completed: false,
     };
 
+    nextTaskId.current += 1;
     setTasks((prevTasks) => [...prevTasks, newTask]);
     setInputValue('');
   };
@@ -36,7 +39,11 @@ function TaskManager() {
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') addTask(inputValue);
+    if (e.key !== 'Enter') return;
+    const { isComposing, keyCode } = e.nativeEvent;
+    // Some input methods signal ongoing composition with the processing key code.
+    if (isComposing || keyCode === 229) return;
+    addTask(inputValue);
   };
 
   const completedCount = tasks.filter((t) => t.completed).length;
