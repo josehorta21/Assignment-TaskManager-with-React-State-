@@ -2,7 +2,6 @@
 
 import argparse
 import os
-import shutil
 import subprocess
 import sys
 from functools import partial
@@ -34,10 +33,11 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    for step in ("lint", "coverage", "build"):
-        run(["npm", "run", step], output / f"{step}.txt")
-    for name in ("lcov.info", "summary.txt"):
-        shutil.copyfile(ROOT / "qa/evidence/coverage" / name, output / name)
+    run(["npm", "run", "lint"], output / "lint.txt")
+    run(["npm", "run", "coverage", "--", f"--coverage.reportsDirectory={output / 'coverage'}"],
+        output / "components.txt")
+    run(["npm", "run", "build"], output / "build.txt")
+    run(["node", "qa/mutation.mjs", str(output / "mutations.json")], output / "mutations.txt")
 
     handler = partial(AssetHandler, directory=str(ROOT / "dist"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
@@ -45,13 +45,21 @@ def main():
         worker.start()
         url = f"http://127.0.0.1:{server.server_port}"
         try:
+            label = os.getenv("GITHUB_SHA", "local production build")
+            chromium_args = ["--browser-executable", args.chromium_executable] if args.chromium_executable else []
             for browser in ("chromium", "firefox"):
                 command = [sys.executable, "qa/black-box.py", "--browser", browser, "--url", url,
-                           "--label", os.getenv("GITHUB_SHA", "local production build"),
+                           "--label", label,
                            "--output", str(output / f"{browser}.json")]
-                if browser == "chromium" and args.chromium_executable:
-                    command.extend(["--browser-executable", args.chromium_executable])
+                if browser == "chromium":
+                    command.extend(chromium_args)
                 run(command, output / f"{browser}.txt")
+            for script in ("reflow", "contrast", "state-model"):
+                command = [sys.executable, f"qa/{script}.py", "--url", url,
+                           "--output", str(output / f"{script}.json"), *chromium_args]
+                if script != "state-model":
+                    command.extend(["--label", label])
+                run(command, output / f"{script}.txt")
         finally:
             server.shutdown()
             worker.join()

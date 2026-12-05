@@ -1,0 +1,318 @@
+{
+  "build": "local production build",
+  "executed_utc": "2026-12-05T01:54:11.897218+00:00",
+  "browser": "Firefox 153.0",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "playwright": "1.62.0",
+  "passed": 10,
+  "executed": 10,
+  "cases": [
+    {
+      "case": "BB-01",
+      "test": "Fresh launch",
+      "expected": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": ""
+      },
+      "actual": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-02",
+      "test": "Empty string, click Add Task",
+      "expected": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": ""
+      },
+      "actual": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-03",
+      "test": "Three spaces, press Enter",
+      "expected": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": "   "
+      },
+      "actual": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": "   "
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-04",
+      "test": "One character, press Enter",
+      "expected": {
+        "items": [
+          {
+            "title": "A",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          }
+        ],
+        "summary": "0 of 1 task completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "actual": {
+        "items": [
+          {
+            "title": "A",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          }
+        ],
+        "summary": "0 of 1 task completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-05",
+      "test": "Surrounding and internal spaces, click Add Task",
+      "expected": {
+        "items": [
+          {
+            "title": "study  notes",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          }
+        ],
+        "summary": "0 of 1 task completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "actual": {
+        "items": [
+          {
+            "title": "study  notes",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          }
+        ],
+        "summary": "0 of 1 task completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-06",
+      "test": "ArrowLeft while editing",
+      "expected": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": "draft"
+      },
+      "actual": {
+        "items": [],
+        "summary": null,
+        "empty_message": true,
+        "input": "draft"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-07",
+      "test": "Complete a row and undo it",
+      "expected": [
+        {
+          "items": [
+            {
+              "title": "Ship",
+              "status": "✅ Completed",
+              "action": "Undo"
+            }
+          ],
+          "summary": "1 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        },
+        {
+          "items": [
+            {
+              "title": "Ship",
+              "status": "🕐 Pending",
+              "action": "Complete"
+            }
+          ],
+          "summary": "0 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        }
+      ],
+      "actual": [
+        {
+          "items": [
+            {
+              "title": "Ship",
+              "status": "✅ Completed",
+              "action": "Undo"
+            }
+          ],
+          "summary": "1 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        },
+        {
+          "items": [
+            {
+              "title": "Ship",
+              "status": "🕐 Pending",
+              "action": "Complete"
+            }
+          ],
+          "summary": "0 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "BB-08",
+      "test": "Complete the second of two equal titles",
+      "expected": {
+        "items": [
+          {
+            "title": "Read",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          },
+          {
+            "title": "Read",
+            "status": "✅ Completed",
+            "action": "Undo"
+          }
+        ],
+        "summary": "1 of 2 tasks completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "actual": {
+        "items": [
+          {
+            "title": "Read",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          },
+          {
+            "title": "Read",
+            "status": "✅ Completed",
+            "action": "Undo"
+          }
+        ],
+        "summary": "1 of 2 tasks completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-09",
+      "test": "Complete the second of two distinct tasks with the same clock reading",
+      "expected": {
+        "items": [
+          {
+            "title": "Outline",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          },
+          {
+            "title": "Slides",
+            "status": "✅ Completed",
+            "action": "Undo"
+          }
+        ],
+        "summary": "1 of 2 tasks completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "actual": {
+        "items": [
+          {
+            "title": "Outline",
+            "status": "🕐 Pending",
+            "action": "Complete"
+          },
+          {
+            "title": "Slides",
+            "status": "✅ Completed",
+            "action": "Undo"
+          }
+        ],
+        "summary": "1 of 2 tasks completed",
+        "empty_message": false,
+        "input": ""
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "BB-10",
+      "test": "Confirm input composition, then submit with ordinary Enter",
+      "expected": [
+        {
+          "items": [],
+          "summary": null,
+          "empty_message": true,
+          "input": "下書き"
+        },
+        {
+          "items": [
+            {
+              "title": "下書き",
+              "status": "🕐 Pending",
+              "action": "Complete"
+            }
+          ],
+          "summary": "0 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        }
+      ],
+      "actual": [
+        {
+          "items": [],
+          "summary": null,
+          "empty_message": true,
+          "input": "下書き"
+        },
+        {
+          "items": [
+            {
+              "title": "下書き",
+              "status": "🕐 Pending",
+              "action": "Complete"
+            }
+          ],
+          "summary": "0 of 1 task completed",
+          "empty_message": false,
+          "input": ""
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}
