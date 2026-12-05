@@ -9,13 +9,15 @@ const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const target = 'src/TaskManager.jsx';
 const original = readFileSync(join(project, target), 'utf8');
 const vitest = join(project, 'node_modules', 'vitest', 'vitest.mjs');
+const suite = 'tests/TaskManager.test.jsx';
+const regressionIds = Array.from({ length: 9 }, (_, index) => 'WB-' + String(index + 1).padStart(2, '0'));
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const mutants = [
   ['M01', 'Accept whitespace-only titles', 'if (!trimmedTitle) return;', 'if (!title) return;'],
   ['M02', 'Store the untrimmed title', 'title: trimmedTitle,', 'title,'],
   ['M03', 'Retain the draft after adding a task', "setInputValue('');", 'setInputValue(title);'],
-  ['M04', 'Derive row identity from the system clock', 'id: nextTaskId.current,', 'id: Date.now(),'],
-  ['M05', 'Toggle every row', 'task.id === id ? { ...task, completed: !task.completed } : task', '({ ...task, completed: !task.completed })'],
+  ['M04', 'Derive row identity from the system clock', 'id: allocateId(),', 'id: Date.now(),'],
+  ['M05', 'Toggle every row', 'task.id === id ? { ...task, completed: desiredCompleted } : task', '({ ...task, completed: desiredCompleted })'],
   ['M06', 'Submit during active text composition', 'isComposing || keyCode === 229', 'keyCode === 229'],
   ['M07', 'Ignore processing key code 229', 'isComposing || keyCode === 229', 'isComposing'],
 ];
@@ -36,7 +38,7 @@ function runSuite(source, label) {
     symlinkSync(join(project, 'node_modules'), join(dir, 'node_modules'), 'junction');
     writeFileSync(join(dir, target), source);
     const resultPath = join(dir, 'result.json');
-    const result = spawnSync(process.execPath, [vitest, 'run', '--reporter=json', '--outputFile', resultPath], {
+    const result = spawnSync(process.execPath, [vitest, 'run', suite, '--reporter=json', '--outputFile', resultPath], {
       cwd: dir, encoding: 'utf8', timeout: 60_000,
     });
     if (result.error || result.signal || ![0, 1].includes(result.status) || !existsSync(resultPath)) {
@@ -75,6 +77,7 @@ if (!existsSync(vitest)) throw new Error('Run npm ci from the repository root fi
 const reference = runSuite(original, 'Reference');
 if (reference.failed.length) throw new Error('The unchanged reference failed. Resolve it before scoring mutants.');
 const expectedIds = reference.tests.map(test => test.id).sort().join(',');
+if (expectedIds !== regressionIds.join(',')) throw new Error('The nine original regression IDs must all run.');
 const outcomes = [];
 for (const [id, change, before, after] of mutants) {
   const result = runSuite(applyMutation(before, after), id);
@@ -88,13 +91,13 @@ for (const [id, change, before, after] of mutants) {
 
 const killed = outcomes.filter(item => item.status === 'killed').length;
 const evidence = {
-  target, sourceSha256: createHash('sha256').update(original).digest('hex'),
+  target, suite, sourceSha256: createHash('sha256').update(original).digest('hex'),
   node: process.version, vitest: readJson(join(project, 'node_modules', 'vitest', 'package.json')).version,
   reference: { status: 'passed', testIds: reference.tests.map(test => test.id) },
   applied: outcomes.length, killed, survived: outcomes.length - killed, scorePercent: 100 * killed / outcomes.length,
   mutants: outcomes,
 };
-const outputPath = process.argv[2] ? resolve(process.argv[2]) : join(project, 'qa', 'evidence', 'mutation-results.json');
+const outputPath = process.argv[2] ? resolve(process.argv[2]) : join(project, 'qa', 'evidence', 'upgrade-mutations.json');
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, JSON.stringify(evidence, null, 2) + '\n');
 console.log('Mutation score: ' + killed + '/' + outcomes.length);

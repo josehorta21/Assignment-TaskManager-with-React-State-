@@ -9,6 +9,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from browser_observation import observe_until
+
 
 WIDTHS = (320, 375, 480, 481, 768, 1280)
 SCENARIOS = {
@@ -40,7 +42,8 @@ def evaluate(page, titles):
         page.get_by_role("textbox").fill(title)
         page.get_by_role("button", name="Add Task").click()
     if titles:
-        page.get_by_role("listitem").first.get_by_role("button", name="Complete").click()
+        page.get_by_role("listitem").first.get_by_role("button", name="Complete", exact=True).click()
+        observe_until(lambda: page.get_by_text("1 of 2 tasks completed", exact=True).is_visible(), True)
     # Interactions may scroll an overflowing page to its last button. Measure at the starting edge.
     page.evaluate("window.scrollTo(0, 0)")
     measured = page.evaluate(MEASURE_LAYOUT)

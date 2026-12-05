@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from functools import partial
@@ -37,6 +38,10 @@ def main():
     run(["npm", "run", "coverage", "--", f"--coverage.reportsDirectory={output / 'coverage'}"],
         output / "components.txt")
     run(["npm", "run", "build"], output / "build.txt")
+    run(["npm", "run", "build:demo"], output / "portable-build.txt")
+    portable_args = ["--chromium-executable", args.chromium_executable] if args.chromium_executable else []
+    run([sys.executable, "qa/portable-demo.py", *portable_args], output / "portable-demo.txt")
+    shutil.copy2(ROOT / "dist/task-manager-demo.html", output / "task-manager-demo.html")
     run(["node", "qa/mutation.mjs", str(output / "mutations.json")], output / "mutations.txt")
 
     handler = partial(AssetHandler, directory=str(ROOT / "dist"))
@@ -54,11 +59,15 @@ def main():
                 if browser == "chromium":
                     command.extend(chromium_args)
                 run(command, output / f"{browser}.txt")
-            for script in ("reflow", "contrast", "state-model"):
-                command = [sys.executable, f"qa/{script}.py", "--url", url,
+                journeys = [sys.executable, "qa/workspace-journeys.py", "--browser", browser,
+                            "--url", url, "--label", label,
+                            "--output", str(output / f"workspace-{browser}.json")]
+                if browser == "chromium":
+                    journeys.extend(chromium_args)
+                run(journeys, output / f"workspace-{browser}.txt")
+            for script in ("reflow", "contrast", "state-model", "workspace-accessibility"):
+                command = [sys.executable, f"qa/{script}.py", "--url", url, "--label", label,
                            "--output", str(output / f"{script}.json"), *chromium_args]
-                if script != "state-model":
-                    command.extend(["--label", label])
                 run(command, output / f"{script}.txt")
         finally:
             server.shutdown()

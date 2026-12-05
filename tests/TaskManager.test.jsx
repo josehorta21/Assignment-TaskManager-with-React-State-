@@ -1,7 +1,8 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App.jsx';
 
+beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
 
 const input = () => screen.getByRole('textbox');
@@ -24,7 +25,7 @@ describe('TaskManager state, rendering and event handlers', () => {
   it('WB-01 renders an empty collection with no progress summary', () => {
     render(<App />);
     expect(rows()).toHaveLength(0);
-    expect(screen.getByText('No tasks yet. Add one above!')).toBeTruthy();
+    expect(screen.getByText(/^No tasks yet\./)).toBeTruthy();
     expect(screen.queryByText(/of \d+ tasks? completed/)).toBeNull();
   });
 
@@ -77,6 +78,12 @@ describe('TaskManager state, rendering and event handlers', () => {
     addByClick('Second');
     expect(rows()).toHaveLength(2);
     const [first, second] = rows().map(row => within(row));
+    fireEvent.click(second.getByRole('button', { name: 'Complete' }));
+    expect(first.queryByText(/Pending/)).toBeTruthy();
+    expect(second.queryByText(/Completed/)).toBeTruthy();
+    expectSummary('1 of 2 tasks completed');
+    fireEvent.click(second.getByRole('button', { name: 'Undo' }));
+    expectSummary('0 of 2 tasks completed');
     fireEvent.click(first.getByRole('button', { name: 'Complete' }));
     expect(first.getByText(/Completed/)).toBeTruthy();
     expect(second.queryByText(/Pending/)).toBeTruthy();

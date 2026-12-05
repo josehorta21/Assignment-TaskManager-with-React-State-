@@ -142,7 +142,7 @@ def main():
         for state in ['empty', 'pending', 'completed']:
             if state == 'pending':
                 page.get_by_role('textbox').fill('Read testing notes')
-                page.get_by_role('button', name='Add Task').click()
+                page.get_by_role('button', name='Add Task', exact=True).click()
             if state == 'completed':
                 page.get_by_role('button', name='Complete', exact=True).click()
             page.mouse.move(0, 0)

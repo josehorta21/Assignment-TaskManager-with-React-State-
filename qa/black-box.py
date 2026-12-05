@@ -10,7 +10,10 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from browser_observation import observe_until
 
+
+EMPTY_MESSAGES = re.compile(r"^No tasks yet\. (?:Add one above!|Add your first task\.)$")
 SUMMARY_TEXT = re.compile(r"^\d+ of \d+ tasks? completed$")
 
 
@@ -22,12 +25,12 @@ def state(page):
         items.append({
             "title": item.locator(".tm-item-title").text_content(),
             "status": item.locator(".tm-status").inner_text(),
-            "action": item.get_by_role("button").inner_text(),
+            "action": item.get_by_role("button", name=re.compile(r"^(Complete|Undo)$")).inner_text(),
         })
     return {
         "items": items,
         "summary": summary.inner_text() if summary.count() else None,
-        "empty_message": page.get_by_text("No tasks yet. Add one above!", exact=True).is_visible(),
+        "empty_message": page.get_by_text(EMPTY_MESSAGES).is_visible(),
         "input": page.get_by_role("textbox").input_value(),
     }
 
@@ -61,15 +64,15 @@ def not_enter(page):
 def toggle_twice(page):
     add(page, "Ship")
     page.get_by_role("button", name="Complete", exact=True).click()
-    first = state(page)
+    first = observe_until(lambda: state(page), expected([complete("Ship")], "1 of 1 task completed"))
     page.get_by_role("button", name="Undo", exact=True).click()
-    return [first, state(page)]
+    return [first, observe_until(lambda: state(page), expected([pending("Ship")], "0 of 1 task completed"))]
 
 
 def toggle_second(page, first_title, second_title):
     add(page, first_title)
     add(page, second_title)
-    page.get_by_role("listitem").nth(1).get_by_role("button").click()
+    page.get_by_role("listitem").nth(1).get_by_role("button", name="Complete", exact=True).click()
 
 
 def frozen_clock(page):
@@ -83,10 +86,10 @@ def confirm_input(page):
     box.fill("下書き")
     box.dispatch_event("compositionstart")
     box.dispatch_event("keydown", {"key": "Enter", "code": "Enter", "isComposing": True})
-    during = state(page)
+    during = observe_until(lambda: state(page), expected(draft="下書き"))
     box.dispatch_event("compositionend", {"data": "下書き"})
     box.press("Enter")
-    return [during, state(page)]
+    return [during, observe_until(lambda: state(page), expected([pending("下書き")], "0 of 1 task completed"))]
 
 
 CASES = [
@@ -143,7 +146,7 @@ def main():
                 page.goto(args.url)
                 page.get_by_role("textbox").wait_for()
                 observations = act(page)
-                actual = state(page) if observations is None else observations
+                actual = observe_until(lambda: state(page), oracle) if observations is None else observations
                 status = "PASS" if actual == oracle else "FAIL"
             except Exception as exc:
                 actual = {"execution_error": str(exc)}

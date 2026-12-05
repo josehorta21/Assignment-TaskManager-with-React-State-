@@ -1,0 +1,590 @@
+{
+  "build": "production dist sha256 5c342f31326f6eb2c7faa5ac7546c59bb0c70dcf333001cc6836adc0445f8b76",
+  "executed_utc": "2026-12-05T02:24:10.793318+00:00",
+  "engine": "chromium",
+  "browser_version": "158.0.8127.0",
+  "playwright": "1.62.0",
+  "platform": "Linux",
+  "executed": 12,
+  "passed": 12,
+  "cases": [
+    {
+      "id": "WF-01",
+      "test": "Reload a renamed and partially completed list",
+      "checkpoints": [
+        {
+          "checkpoint": "Saved order and trimmed titles",
+          "expected": [
+            "Edit  slides",
+            "Rehearse demo"
+          ],
+          "actual": [
+            "Edit  slides",
+            "Rehearse demo"
+          ]
+        },
+        {
+          "checkpoint": "Individual statuses after reload",
+          "expected": [
+            "🕐 Pending",
+            "✅ Completed"
+          ],
+          "actual": [
+            "🕐 Pending",
+            "✅ Completed"
+          ]
+        },
+        {
+          "checkpoint": "Saved global summary",
+          "expected": "1 of 2 tasks completed",
+          "actual": "1 of 2 tasks completed"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-02",
+      "test": "Validate, cancel and commit a title using keyboard and buttons",
+      "checkpoints": [
+        {
+          "checkpoint": "Edit moves focus to the prefilled input",
+          "expected": [
+            "Agenda",
+            true
+          ],
+          "actual": [
+            "Agenda",
+            true
+          ]
+        },
+        {
+          "checkpoint": "Blank title keeps editor open and displays an error",
+          "expected": [
+            true,
+            true
+          ],
+          "actual": [
+            true,
+            true
+          ]
+        },
+        {
+          "checkpoint": "Escape preserves original and returns focus",
+          "expected": [
+            [
+              "Agenda"
+            ],
+            true
+          ],
+          "actual": [
+            [
+              "Agenda"
+            ],
+            true
+          ]
+        },
+        {
+          "checkpoint": "Cancel discards draft",
+          "expected": [
+            "Agenda"
+          ],
+          "actual": [
+            "Agenda"
+          ]
+        },
+        {
+          "checkpoint": "One-character boundary saves, then returns focus",
+          "expected": [
+            [
+              "R"
+            ],
+            true
+          ],
+          "actual": [
+            [
+              "R"
+            ],
+            true
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-03",
+      "test": "Confirm an IME candidate while renaming a task",
+      "checkpoints": [
+        {
+          "checkpoint": "Candidate confirmation leaves composing editor open",
+          "expected": "議事録",
+          "actual": "議事録"
+        },
+        {
+          "checkpoint": "Composing Escape keeps the draft",
+          "expected": "議事録",
+          "actual": "議事録"
+        },
+        {
+          "checkpoint": "Ordinary Enter commits the final candidate to a single row",
+          "expected": [
+            "議事録"
+          ],
+          "actual": [
+            "議事録"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-04",
+      "test": "Filter a mixed list and transition the last matching row",
+      "checkpoints": [
+        {
+          "checkpoint": "Completed filter shows only Slides",
+          "expected": [
+            [
+              "Slides"
+            ],
+            "true"
+          ],
+          "actual": [
+            [
+              "Slides"
+            ],
+            "true"
+          ]
+        },
+        {
+          "checkpoint": "Filtered list retains global totals",
+          "expected": {
+            "All": 3,
+            "Pending": 2,
+            "Completed": 1
+          },
+          "actual": {
+            "All": 3,
+            "Pending": 2,
+            "Completed": 1
+          }
+        },
+        {
+          "checkpoint": "Global progress while one of three rows is visible",
+          "expected": "1 of 3 tasks completed",
+          "actual": "1 of 3 tasks completed"
+        },
+        {
+          "checkpoint": "No matches distinguishes the empty filter from an empty workspace",
+          "expected": [
+            [],
+            true,
+            "0 of 3 tasks completed"
+          ],
+          "actual": [
+            [],
+            true,
+            "0 of 3 tasks completed"
+          ]
+        },
+        {
+          "checkpoint": "Pending preserves original order",
+          "expected": [
+            "Outline",
+            "Slides",
+            "Demo"
+          ],
+          "actual": [
+            "Outline",
+            "Slides",
+            "Demo"
+          ]
+        },
+        {
+          "checkpoint": "Live counts track the reverse transition",
+          "expected": {
+            "All": 3,
+            "Pending": 3,
+            "Completed": 0
+          },
+          "actual": {
+            "All": 3,
+            "Pending": 3,
+            "Completed": 0
+          }
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-05",
+      "test": "Undo deletion after another addition and reload",
+      "checkpoints": [
+        {
+          "checkpoint": "Only the chosen row disappears",
+          "expected": [
+            "Alpha",
+            "Charlie"
+          ],
+          "actual": [
+            "Alpha",
+            "Charlie"
+          ]
+        },
+        {
+          "checkpoint": "Keyboard focus moves to Undo deletion",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "Undo restores original position despite later addition",
+          "expected": [
+            "Alpha",
+            "Bravo",
+            "Charlie",
+            "Delta"
+          ],
+          "actual": [
+            "Alpha",
+            "Bravo",
+            "Charlie",
+            "Delta"
+          ]
+        },
+        {
+          "checkpoint": "Restored completion and global counts",
+          "expected": [
+            [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            {
+              "All": 4,
+              "Pending": 3,
+              "Completed": 1
+            }
+          ],
+          "actual": [
+            [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            {
+              "All": 4,
+              "Pending": 3,
+              "Completed": 1
+            }
+          ]
+        },
+        {
+          "checkpoint": "One-shot undo returns focus to current filter",
+          "expected": [
+            0,
+            true
+          ],
+          "actual": [
+            0,
+            true
+          ]
+        },
+        {
+          "checkpoint": "Restoration persists",
+          "expected": [
+            "Alpha",
+            "Bravo",
+            "Charlie",
+            "Delta"
+          ],
+          "actual": [
+            "Alpha",
+            "Bravo",
+            "Charlie",
+            "Delta"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-06",
+      "test": "Keep duplicate tasks independent across rename and successive deletes",
+      "checkpoints": [
+        {
+          "checkpoint": "Renaming the completed duplicate leaves its sibling pending",
+          "expected": [
+            [
+              "Review",
+              "Review slides",
+              "Finish"
+            ],
+            [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending"
+            ]
+          ],
+          "actual": [
+            [
+              "Review",
+              "Review slides",
+              "Finish"
+            ],
+            [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending"
+            ]
+          ]
+        },
+        {
+          "checkpoint": "Only the last deletion is restored",
+          "expected": [
+            "Review slides",
+            "Finish"
+          ],
+          "actual": [
+            "Review slides",
+            "Finish"
+          ]
+        },
+        {
+          "checkpoint": "Undo is consumed after restoring the last deletion",
+          "expected": 0,
+          "actual": 0
+        },
+        {
+          "checkpoint": "Persisted survivors",
+          "expected": [
+            "Review slides",
+            "Finish"
+          ],
+          "actual": [
+            "Review slides",
+            "Finish"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-07",
+      "test": "Edit and cancel with a keyboard on a 320 px viewport",
+      "checkpoints": [
+        {
+          "checkpoint": "Tab reaches Edit on a narrow viewport",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "Activating Edit by keyboard focuses the draft",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "All visible editor controls fit the 320 CSS pixel viewport",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "Escape returns to Edit without changing the visible title",
+          "expected": [
+            true,
+            [
+              "Keyboard workflow"
+            ]
+          ],
+          "actual": [
+            true,
+            [
+              "Keyboard workflow"
+            ]
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-08",
+      "test": "Synchronize create, complete and delete between two open tabs",
+      "checkpoints": [
+        {
+          "checkpoint": "Second open tab receives new row",
+          "expected": [
+            "One shared task"
+          ],
+          "actual": [
+            "One shared task"
+          ]
+        },
+        {
+          "checkpoint": "Originating tab receives status change",
+          "expected": [
+            "✅ Completed"
+          ],
+          "actual": [
+            "✅ Completed"
+          ]
+        },
+        {
+          "checkpoint": "Second tab displays overall empty state after deletion",
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-09",
+      "test": "Preserve unreadable saved data while continuing in memory",
+      "checkpoints": [
+        {
+          "checkpoint": "Session-only persistence is explained on screen",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "Session continues with edited text and status",
+          "expected": [
+            [
+              "Session revision"
+            ],
+            [
+              "✅ Completed"
+            ]
+          ],
+          "actual": [
+            [
+              "Session revision"
+            ],
+            [
+              "✅ Completed"
+            ]
+          ]
+        },
+        {
+          "checkpoint": "Unreadable original remains byte-for-byte intact",
+          "expected": "{unfinished workspace",
+          "actual": "{unfinished workspace"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-10",
+      "test": "Queue two simultaneous tab submissions on the browser lock",
+      "checkpoints": [
+        {
+          "checkpoint": "Both queued submissions survive in each tab",
+          "expected": [
+            [
+              "From A",
+              "From B"
+            ],
+            [
+              "From A",
+              "From B"
+            ]
+          ],
+          "actual": [
+            [
+              "From A",
+              "From B"
+            ],
+            [
+              "From A",
+              "From B"
+            ]
+          ]
+        },
+        {
+          "checkpoint": "Each concurrent submission has independent status",
+          "expected": [
+            "🕐 Pending",
+            "✅ Completed"
+          ],
+          "actual": [
+            "🕐 Pending",
+            "✅ Completed"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-11",
+      "test": "Delete an actively edited task from another tab and add its replacement",
+      "checkpoints": [
+        {
+          "checkpoint": "Replacement cannot inherit the remote task's unsaved editor",
+          "expected": [
+            0,
+            [
+              "Replacement task"
+            ]
+          ],
+          "actual": [
+            0,
+            [
+              "Replacement task"
+            ]
+          ]
+        },
+        {
+          "checkpoint": "Only the replacement survived",
+          "expected": [
+            "Replacement task"
+          ],
+          "actual": [
+            "Replacement task"
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "WF-12",
+      "test": "Find a new pending task added from the Completed filter",
+      "checkpoints": [
+        {
+          "checkpoint": "Completed stays selected and still shows only the completed task",
+          "expected": [
+            "true",
+            [
+              "Already complete"
+            ]
+          ],
+          "actual": [
+            "true",
+            [
+              "Already complete"
+            ]
+          ]
+        },
+        {
+          "checkpoint": "Notice locates the newly created task",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "checkpoint": "Notice opens Pending and focuses that filter",
+          "expected": [
+            [
+              "New pending task"
+            ],
+            true
+          ],
+          "actual": [
+            [
+              "New pending task"
+            ],
+            true
+          ]
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

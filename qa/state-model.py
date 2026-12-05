@@ -10,6 +10,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from browser_observation import observe_until
+
 
 DEFAULT_SEEDS = [361, 2026, 51423]
 # Each pair is (typed input, expected visible title). None means no new row.
@@ -37,15 +39,15 @@ def expected_view(titles, completed, draft):
 def read_view(page):
     # Snapshot the UI only. Read all rows together so large lists remain cheap to check.
     return page.evaluate("""() => ({
-        rows: Array.from(document.querySelectorAll('li'), row => [
+        rows: Array.from(document.querySelectorAll('li.tm-item'), row => [
             row.querySelector('.tm-item-title').textContent,
             row.querySelector('.tm-status').innerText,
-            row.querySelector('button').innerText
+            row.querySelector('.tm-toggle-button').innerText
         ]),
         summary: document.querySelector('.tm-summary')?.innerText ?? null,
         empty: Array.from(document.querySelectorAll('p')).some(
-            p => p.innerText === 'No tasks yet. Add one above!'),
-        draft: document.querySelector('input[type=text]').value
+            p => ['No tasks yet. Add one above!', 'No tasks yet. Add your first task.'].includes(p.innerText)),
+        draft: document.querySelector('.tm-input').value
     })""")
 
 
@@ -88,7 +90,7 @@ def run_seed(browser, args, seed):
         box = page.get_by_role("textbox")
         box.wait_for()
         expected = expected_view(titles, completed, draft)
-        actual = read_view(page)
+        actual = observe_until(lambda: read_view(page), expected)
         if actual != expected:
             raise AssertionError("Initial state mismatch")
         for step, action in enumerate(actions(random.Random(seed), titles, completed, args.steps), 1):
@@ -121,7 +123,7 @@ def run_seed(browser, args, seed):
                     completed.remove(index)
                 counts[kind] += 1
             expected = expected_view(titles, completed, draft)
-            actual = read_view(page)
+            actual = observe_until(lambda: read_view(page), expected)
             if actual != expected:
                 raise AssertionError("Visible state disagrees with model")
             result["actions_verified"] += 1
@@ -138,6 +140,7 @@ def run_seed(browser, args, seed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:5173")
+    parser.add_argument("--label", default="local", help="Identify the build served at --url")
     parser.add_argument("--seed", type=int, action="append", help="repeat for multiple seeds")
     parser.add_argument("--steps", type=int, default=35)
     parser.add_argument("--browser-executable", help="path to a local Chromium installation")
@@ -149,7 +152,7 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.browser_executable)
         report = {
-            "executed_utc": datetime.now(timezone.utc).isoformat(),
+            "build": args.label, "executed_utc": datetime.now(timezone.utc).isoformat(),
             "browser": f"Chromium {browser.version}", "playwright": version("playwright"),
             "steps_per_seed": args.steps,
             "replay": "python qa/state-model.py --steps " + str(args.steps)

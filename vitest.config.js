@@ -8,8 +8,8 @@ export default mergeConfig(appConfig, defineConfig({
     restoreMocks: true,
     coverage: {
       provider: 'v8',
-      include: ['src/App.jsx', 'src/TaskManager.jsx'],
-      reportsDirectory: 'qa/evidence/coverage',
+      include: ['src/**/*.{js,jsx}'],
+      reportsDirectory: 'qa/evidence/upgrade-coverage',
       reporter: [
         'text-summary',
         ['text', { file: 'summary.txt' }],

@@ -1,0 +1,60 @@
+> task-manager-app@0.0.0 coverage
+> vitest run --coverage --reporter=verbose
+
+
+ RUN  v3.2.6 <project>
+      Coverage enabled with v8
+
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-01 writes, reloads and preserves completion with a stable identifier 36ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-02a preserves unreadable or unsupported entries through edits 2ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-02b preserves unreadable or unsupported entries through edits 2ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-02c preserves unreadable or unsupported entries through edits 2ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-03 repairs duplicate and invalid IDs without changing bytes during load 3ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-04 keeps the session usable when reads are denied 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-05 keeps the prior data on write failure and retains subsequent session edits 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-06 reads the live key on external changes or clear and ignores unrelated keys 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-07 applies two queued client adds against the latest locked state 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-08 continues if the browser rejects a lock request 2ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-08b propagates updater errors without repeating the write under the lock 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-10 retains the highest issued ID after deletion and reload 4ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-11 wraps the saved highest ID and skips an occupied first ID 1ms
+ ✓ tests/Persistence.test.jsx > task persistence and identity > PS-09 wraps exhausted candidates and skips IDs held when a deletion is undone 0ms
+ ✓ tests/TaskManager.entry.test.jsx > WB-18 mounts through the real entry point and adds exactly once in Strict Mode 425ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-01 renders an empty collection with no progress summary 67ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-02 takes the guard return for all-whitespace input 114ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-03 takes the insertion path, trims a title and clears the input 51ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-04 reverses a single row and recounts both completion states 70ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-10 rejects an empty rename and saves the trimmed replacement to its row 423ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-05 iterates over three rows and changes only the matching middle row 139ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-11 cancels edits through Escape and the explicit Cancel button 122ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-06 preserves two independent rows when additions share a clock reading 130ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-07 keeps composed text until a separate Enter submits it 52ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-08 ignores keys other than Enter and preserves the draft 25ms
+ ✓ tests/TaskManager.test.jsx > TaskManager state, rendering and event handlers > WB-09 keeps the draft when the keyboard reports processing key code 229 24ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-12 moves rows between filters and keeps totals for the whole list 187ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-13 shows the pending-filter empty state after completing the last pending row 93ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-14 restores a deleted middle row in its original order and completion state 327ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-15 supersedes an older removal and restores only the most recent one 150ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-16 remounts with saved edits and keeps newly added rows independent 192ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-17 keeps edits in the input during composition and commits on a later Enter 57ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-19 keeps the Completed view selected when a newly added task is pending 128ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-20 moves keyboard focus to a usable control after editing, deletion and undo 100ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-21 honors a stale Complete button when another tab already completed that row 40ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-22 closes a removed editor and a filtered-out editor without losing keyboard focus 137ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-23 preserves an unreadable external revision and clearly reports session-only edits 52ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-24 restores the actual committed row after another tab edits just before deletion 73ms
+ ✓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-25 keeps the prior undo ticket if another tab already removed the targeted row 121ms
+
+ Test Files  4 passed (4)
+      Tests  39 passed (39)
+   Start at  18:24:57
+   Duration  3.91s (transform 245ms, setup 0ms, collect 856ms, tests 3.38s, environment 2.72s, prepare 535ms)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 366/366 )
+Branches     : 100% ( 172/172 )
+Functions    : 100% ( 34/34 )
+Lines        : 100% ( 366/366 )
+================================================================================
