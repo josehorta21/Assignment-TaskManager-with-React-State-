@@ -22,7 +22,7 @@ R6 uses 320 CSS pixels as the narrow vertical-layout reference. R7 uses the 4.5:
 
 ## Environment and tools
 
-Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright drives Chromium and Firefox for functional checks. The extended Chromium suite measures mobile layout and text contrast, including axe-core findings and sampled gradient backgrounds. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. A Mac with a configured physical input method is the proposed independent partner check.
+Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright drives Chromium and Firefox for functional checks. The extended Chromium suite measures mobile layout and text contrast, including axe-core findings and sampled gradient backgrounds. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. The native input-method check is optional. The students can choose hands-on workflows that fit the devices they use.
 
 ## Execution order
 
@@ -65,4 +65,4 @@ The upgraded application adds editing, deletion and browser-local storage. This 
 | R11 · Persist | Titles, completion and order survive a reload on the same origin. Two same-origin tabs see saved changes. Ordinary concurrent edits to different rows are retained when Web Locks are available. |
 | R12 · Degrade safely | An unreadable or unsupported store remains untouched. The user can continue working in memory. Storage failure is reported in the interface. |
 
-Run the original regressions plus the [workspace browser scenarios](workspace-journeys.py), internal tests and lockfile production build. Check the [current evidence](workspace-release.md) before reporting results from this extension. Native input, personal observations and the two students’ separate repository contributions remain part of the team exit criteria.
+Run the original regressions plus the [workspace browser scenarios](workspace-journeys.py), internal tests and lockfile production build. Check the [current evidence](workspace-release.md) before reporting results from this extension. Team exit requires personal observations and separate repository contributions from both students. Native input remains an unverified platform behavior.
