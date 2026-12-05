@@ -1,0 +1,48 @@
+Controlled reintroduction of the previous toggle logic in an isolated copy.
+Production target: src/TaskManager.jsx
+Replaced: task.id === id ? { ...task, completed: desiredCompleted } : task
+With: task.id === id ? { ...task, completed: !task.completed } : task
+
+
+ RUN  v3.2.6 <isolated-copy>
+
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-10 rejects an empty rename and saves the trimmed replacement to its row
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-11 cancels edits through Escape and the explicit Cancel button
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-12 moves rows between filters and keeps totals for the whole list
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-13 shows the pending-filter empty state after completing the last pending row
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-14 restores a deleted middle row in its original order and completion state
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-15 supersedes an older removal and restores only the most recent one
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-16 remounts with saved edits and keeps newly added rows independent
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-17 keeps edits in the input during composition and commits on a later Enter
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-19 keeps the Completed view selected when a newly added task is pending
+ ↓ tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-20 moves keyboard focus to a usable control after editing, deletion and undo
+ × tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-21 honors a stale Complete button when another tab already completed that row 520ms
+   → expected null to be truthy
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  18:23:46
+   Duration  3.20s (transform 243ms, setup 0ms, collect 601ms, tests 522ms, environment 1.11s, prepare 184ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/TaskManager.upgrade.test.jsx > Task editing, filtered lists and recovery > WB-21 honors a stale Complete button when another tab already completed that row
+AssertionError: expected null to be truthy
+
+- Expected: 
+true
+
++ Received: 
+null
+
+ ❯ tests/TaskManager.upgrade.test.jsx:208:57
+    206|     window.localStorage.setItem(TASK_STORAGE_KEY, JSON.stringify(saved…
+    207|     fireEvent.click(staleButton);
+    208|     expect(task('Shared row').queryByText(/Completed/)).toBeTruthy();
+       |                                                         ^
+    209|     expect(screen.getByText('1 of 1 task completed')).toBeTruthy();
+    210|     expect(JSON.parse(window.localStorage.getItem(TASK_STORAGE_KEY)).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
