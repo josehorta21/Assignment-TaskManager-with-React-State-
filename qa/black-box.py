@@ -123,7 +123,8 @@ def collision_capture(browser, url, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:5173")
-    parser.add_argument("--browser-executable", help="Optional path to an installed Chromium executable")
+    parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
+    parser.add_argument("--browser-executable", help="Optional path to a compatible browser executable")
     parser.add_argument("--case", choices=[case[0] for case in CASES], help="Run a single case")
     parser.add_argument("--label", default="local", help="Identify the build served at --url")
     parser.add_argument("--output", type=Path, help="Optional machine-readable report")
@@ -131,7 +132,8 @@ def main():
     args = parser.parse_args()
     rows = []
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=args.browser_executable)
+        engine = getattr(playwright, args.browser)
+        browser = engine.launch(executable_path=args.browser_executable)
         browser_version = browser.version
         for case_id, title, act, oracle in CASES:
             if args.case and args.case != case_id:
@@ -160,7 +162,7 @@ def main():
     if args.output:
         report = {
             "build": args.label, "executed_utc": datetime.now(timezone.utc).isoformat(),
-            "browser": f"Chromium {browser_version}", "platform": f"{platform.system()} {platform.machine()}",
+            "browser": f"{args.browser.capitalize()} {browser_version}", "platform": f"{platform.system()} {platform.machine()}",
             "python": platform.python_version(), "playwright": version("playwright"),
             "passed": passed, "executed": len(rows), "cases": rows,
         }
