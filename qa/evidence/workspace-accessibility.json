@@ -1,0 +1,225 @@
+{
+  "build": "Study workspace, production build",
+  "executedUTC": "2026-12-05T02:25:37.376201+00:00",
+  "browser": "Chromium 158.0.8127.0",
+  "platform": "Linux",
+  "playwright": "1.62.0",
+  "axeCore": "4.10.3",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "evaluatedRuleIds": [
+    "area-alt",
+    "aria-allowed-attr",
+    "aria-braille-equivalent",
+    "aria-command-name",
+    "aria-conditional-attr",
+    "aria-deprecated-role",
+    "aria-hidden-body",
+    "aria-hidden-focus",
+    "aria-input-field-name",
+    "aria-meter-name",
+    "aria-progressbar-name",
+    "aria-prohibited-attr",
+    "aria-required-attr",
+    "aria-required-children",
+    "aria-required-parent",
+    "aria-roles",
+    "aria-toggle-field-name",
+    "aria-tooltip-name",
+    "aria-valid-attr",
+    "aria-valid-attr-value",
+    "autocomplete-valid",
+    "avoid-inline-spacing",
+    "blink",
+    "button-name",
+    "bypass",
+    "color-contrast",
+    "definition-list",
+    "dlitem",
+    "document-title",
+    "duplicate-id-aria",
+    "form-field-multiple-labels",
+    "frame-focusable-content",
+    "frame-title",
+    "frame-title-unique",
+    "html-has-lang",
+    "html-lang-valid",
+    "html-xml-lang-mismatch",
+    "image-alt",
+    "input-button-name",
+    "input-image-alt",
+    "label",
+    "link-in-text-block",
+    "link-name",
+    "list",
+    "listitem",
+    "marquee",
+    "meta-refresh",
+    "meta-viewport",
+    "nested-interactive",
+    "no-autoplay-audio",
+    "object-alt",
+    "role-img-alt",
+    "scrollable-region-focusable",
+    "select-name",
+    "server-side-image-map",
+    "summary-name",
+    "svg-img-alt",
+    "target-size",
+    "td-headers-attr",
+    "th-has-data-cells",
+    "valid-lang",
+    "video-caption"
+  ],
+  "taggedRulesOutsideDefaultRun": [
+    "aria-roledescription",
+    "audio-caption",
+    "css-orientation-lock",
+    "label-content-name-mismatch",
+    "p-as-heading",
+    "table-fake-caption",
+    "td-has-header"
+  ],
+  "runs": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "states": [
+        {
+          "state": "empty",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "editing",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "invalid edit",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "completed filter",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "filtered addition notice",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "deleted with undo available",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "deletion restored",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "storage warning",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 780
+      },
+      "states": [
+        {
+          "state": "empty",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "editing",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "invalid edit",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "completed filter",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "filtered addition notice",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "deleted with undo available",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "deletion restored",
+          "passedRules": 23,
+          "inapplicableRules": 39,
+          "violations": [],
+          "incomplete": []
+        },
+        {
+          "state": "storage warning",
+          "passedRules": 21,
+          "inapplicableRules": 41,
+          "violations": [],
+          "incomplete": []
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "scans": 16,
+    "violationRuleOccurrences": 0,
+    "incompleteRuleOccurrences": 0
+  },
+  "limits": "Automated checks of these UI states. Manual keyboard, screen-reader, physical-device and native input-method testing are separate."
+}

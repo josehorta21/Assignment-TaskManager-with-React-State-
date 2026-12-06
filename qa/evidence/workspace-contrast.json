@@ -1,0 +1,1796 @@
+{
+  "build": "production dist sha256 e0b064a4ae5cdad519bd14dacf6693e6dd60acfae86e7b4c4036fed045e31b2e",
+  "executedUTC": "2026-12-05T02:26:50.586816+00:00",
+  "platform": "Linux x86_64",
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 1,
+  "axeCore": "4.10.3",
+  "rule": "color-contrast",
+  "states": {
+    "empty": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "selector": ".tm-brand",
+            "target": [
+              ".tm-brand"
+            ],
+            "html": "<div class=\"tm-brand\"><span class=\"tm-brand-mark\" aria-hidden=\"true\"></span>Study workspace</div>",
+            "data": {
+              "fgColor": "#ebf3d7",
+              "bgColor": "#153c33",
+              "contrastRatio": 10.62,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.62"
+          },
+          {
+            "selector": ".tm-title",
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">Task Manager</h1>",
+            "data": {
+              "fgColor": "#fffef8",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.04,
+              "fontSize": "57.6pt (76.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.04"
+          },
+          {
+            "selector": ".tm-form-title",
+            "target": [
+              "#\\:r0\\:-compose-title"
+            ],
+            "html": "<h2 class=\"tm-form-title\" id=\":r0:-compose-title\">Add a task</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-field-label",
+            "target": [
+              "label"
+            ],
+            "html": "<label class=\"tm-field-label\" for=\":r0:-new-task\">New task</label>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-input",
+            "target": [
+              "#\\:r0\\:-new-task"
+            ],
+            "html": "<input id=\":r0:-new-task\" class=\"tm-input\" type=\"text\" placeholder=\"Enter a new task...\" value=\"\">",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#fffef8",
+              "contrastRatio": 14.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 14.28"
+          },
+          {
+            "selector": ".tm-add-button",
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.16,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.16"
+          },
+          {
+            "selector": ".tm-board-title",
+            "target": [
+              "#\\:r0\\:-board-title"
+            ],
+            "html": "<h2 class=\"tm-board-title\" id=\":r0:-board-title\">Task list</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-All"
+            ],
+            "html": "<button id=\":r0:-filter-All\" type=\"button\" class=\"tm-filter-button\" aria-label=\"All\" aria-pressed=\"true\" aria-describedby=\":r0:-count-All\">All <span class=\"tm-filter-count\" id=\":r0:-count-All\">0</span></button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-All"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-All\">0</span>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Pending"
+            ],
+            "html": "<button id=\":r0:-filter-Pending\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Pending\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Pending\">Pending <span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Pending"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Completed"
+            ],
+            "html": "<button id=\":r0:-filter-Completed\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Completed\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Completed\">Completed <span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Completed"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-empty",
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-empty\">No tasks yet. Add your first task.</p>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          }
+        ],
+        "incomplete": [],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-empty",
+          "text": "No tasks yet. Add your first task.",
+          "foregroundRGB": [
+            70,
+            91,
+            81
+          ],
+          "worstBackgroundRGB": [
+            247,
+            246,
+            238
+          ],
+          "minimum": 6.736,
+          "maximum": 6.736,
+          "sampledPixels": 1204,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            21,
+            60,
+            51
+          ],
+          "minimum": 12.167,
+          "maximum": 12.167,
+          "sampledPixels": 508,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ]
+    },
+    "pending": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "selector": ".tm-brand",
+            "target": [
+              ".tm-brand"
+            ],
+            "html": "<div class=\"tm-brand\"><span class=\"tm-brand-mark\" aria-hidden=\"true\"></span>Study workspace</div>",
+            "data": {
+              "fgColor": "#ebf3d7",
+              "bgColor": "#153c33",
+              "contrastRatio": 10.62,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.62"
+          },
+          {
+            "selector": ".tm-title",
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">Task Manager</h1>",
+            "data": {
+              "fgColor": "#fffef8",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.04,
+              "fontSize": "57.6pt (76.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.04"
+          },
+          {
+            "selector": ".tm-summary",
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">0 of 1 task completed</p>",
+            "data": {
+              "fgColor": "#f5f7e7",
+              "bgColor": "#153c33",
+              "contrastRatio": 11.2,
+              "fontSize": "11.9pt (15.84px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.2"
+          },
+          {
+            "selector": ".tm-form-title",
+            "target": [
+              "#\\:r0\\:-compose-title"
+            ],
+            "html": "<h2 class=\"tm-form-title\" id=\":r0:-compose-title\">Add a task</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-field-label",
+            "target": [
+              "label"
+            ],
+            "html": "<label class=\"tm-field-label\" for=\":r0:-new-task\">New task</label>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-input",
+            "target": [
+              "#\\:r0\\:-new-task"
+            ],
+            "html": "<input id=\":r0:-new-task\" class=\"tm-input\" type=\"text\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#fffef8",
+              "contrastRatio": 14.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 14.28"
+          },
+          {
+            "selector": ".tm-add-button",
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.16,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.16"
+          },
+          {
+            "selector": ".tm-board-title",
+            "target": [
+              "#\\:r0\\:-board-title"
+            ],
+            "html": "<h2 class=\"tm-board-title\" id=\":r0:-board-title\">Task list</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-All"
+            ],
+            "html": "<button id=\":r0:-filter-All\" type=\"button\" class=\"tm-filter-button\" aria-label=\"All\" aria-pressed=\"true\" aria-describedby=\":r0:-count-All\">All <span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span></button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-All"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Pending"
+            ],
+            "html": "<button id=\":r0:-filter-Pending\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Pending\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Pending\">Pending <span class=\"tm-filter-count\" id=\":r0:-count-Pending\">1</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Pending"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Pending\">1</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Completed"
+            ],
+            "html": "<button id=\":r0:-filter-Completed\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Completed\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Completed\">Completed <span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Completed"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-item-title",
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "12.9pt (17.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-status",
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">🕐 Pending</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.7pt (12.88px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-toggle-button",
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-toggle-button\">Complete</button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#e3edcf",
+              "contrastRatio": 11.45,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.45"
+          },
+          {
+            "selector": ".tm-edit-button",
+            "target": [
+              "#\\:r0\\:-edit-1"
+            ],
+            "html": "<button id=\":r0:-edit-1\" type=\"button\" class=\"tm-edit-button\">Edit</button>",
+            "data": {
+              "fgColor": "#153c33",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 11.22,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.22"
+          },
+          {
+            "selector": ".tm-delete-button",
+            "target": [
+              ".tm-delete-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-delete-button\">Delete</button>",
+            "data": {
+              "fgColor": "#843d31",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 7.19,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 7.19"
+          }
+        ],
+        "incomplete": [],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-summary",
+          "text": "0 of 1 task completed",
+          "foregroundRGB": [
+            245,
+            247,
+            231
+          ],
+          "worstBackgroundRGB": [
+            21,
+            60,
+            51
+          ],
+          "minimum": 11.205,
+          "maximum": 11.205,
+          "sampledPixels": 1004,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            21,
+            60,
+            51
+          ],
+          "minimum": 12.167,
+          "maximum": 12.167,
+          "sampledPixels": 508,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ],
+      "toggleHoverAxe": {
+        "violations": [],
+        "passes": [
+          {
+            "selector": ".tm-brand",
+            "target": [
+              ".tm-brand"
+            ],
+            "html": "<div class=\"tm-brand\"><span class=\"tm-brand-mark\" aria-hidden=\"true\"></span>Study workspace</div>",
+            "data": {
+              "fgColor": "#ebf3d7",
+              "bgColor": "#153c33",
+              "contrastRatio": 10.62,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.62"
+          },
+          {
+            "selector": ".tm-title",
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">Task Manager</h1>",
+            "data": {
+              "fgColor": "#fffef8",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.04,
+              "fontSize": "57.6pt (76.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.04"
+          },
+          {
+            "selector": ".tm-summary",
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">0 of 1 task completed</p>",
+            "data": {
+              "fgColor": "#f5f7e7",
+              "bgColor": "#153c33",
+              "contrastRatio": 11.2,
+              "fontSize": "11.9pt (15.84px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.2"
+          },
+          {
+            "selector": ".tm-form-title",
+            "target": [
+              "#\\:r0\\:-compose-title"
+            ],
+            "html": "<h2 class=\"tm-form-title\" id=\":r0:-compose-title\">Add a task</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-field-label",
+            "target": [
+              "label"
+            ],
+            "html": "<label class=\"tm-field-label\" for=\":r0:-new-task\">New task</label>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-input",
+            "target": [
+              "#\\:r0\\:-new-task"
+            ],
+            "html": "<input id=\":r0:-new-task\" class=\"tm-input\" type=\"text\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#fffef8",
+              "contrastRatio": 14.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 14.28"
+          },
+          {
+            "selector": ".tm-add-button",
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.16,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.16"
+          },
+          {
+            "selector": ".tm-board-title",
+            "target": [
+              "#\\:r0\\:-board-title"
+            ],
+            "html": "<h2 class=\"tm-board-title\" id=\":r0:-board-title\">Task list</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-All"
+            ],
+            "html": "<button id=\":r0:-filter-All\" type=\"button\" class=\"tm-filter-button\" aria-label=\"All\" aria-pressed=\"true\" aria-describedby=\":r0:-count-All\">All <span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span></button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-All"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Pending"
+            ],
+            "html": "<button id=\":r0:-filter-Pending\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Pending\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Pending\">Pending <span class=\"tm-filter-count\" id=\":r0:-count-Pending\">1</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Pending"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Pending\">1</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Completed"
+            ],
+            "html": "<button id=\":r0:-filter-Completed\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Completed\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Completed\">Completed <span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Completed"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Completed\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-item-title",
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "12.9pt (17.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-status",
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">🕐 Pending</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.7pt (12.88px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-toggle-button",
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-toggle-button\">Complete</button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#cddfb7",
+              "contrastRatio": 9.83,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 9.83"
+          },
+          {
+            "selector": ".tm-edit-button",
+            "target": [
+              "#\\:r0\\:-edit-1"
+            ],
+            "html": "<button id=\":r0:-edit-1\" type=\"button\" class=\"tm-edit-button\">Edit</button>",
+            "data": {
+              "fgColor": "#153c33",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 11.22,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.22"
+          },
+          {
+            "selector": ".tm-delete-button",
+            "target": [
+              ".tm-delete-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-delete-button\">Delete</button>",
+            "data": {
+              "fgColor": "#843d31",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 7.19,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 7.19"
+          }
+        ],
+        "incomplete": [],
+        "inapplicable": []
+      }
+    },
+    "completed": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "selector": ".tm-brand",
+            "target": [
+              ".tm-brand"
+            ],
+            "html": "<div class=\"tm-brand\"><span class=\"tm-brand-mark\" aria-hidden=\"true\"></span>Study workspace</div>",
+            "data": {
+              "fgColor": "#ebf3d7",
+              "bgColor": "#153c33",
+              "contrastRatio": 10.62,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.62"
+          },
+          {
+            "selector": ".tm-title",
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">Task Manager</h1>",
+            "data": {
+              "fgColor": "#fffef8",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.04,
+              "fontSize": "57.6pt (76.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.04"
+          },
+          {
+            "selector": ".tm-summary",
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">1 of 1 task completed</p>",
+            "data": {
+              "fgColor": "#f5f7e7",
+              "bgColor": "#153c33",
+              "contrastRatio": 11.2,
+              "fontSize": "11.9pt (15.84px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.2"
+          },
+          {
+            "selector": ".tm-form-title",
+            "target": [
+              "#\\:r0\\:-compose-title"
+            ],
+            "html": "<h2 class=\"tm-form-title\" id=\":r0:-compose-title\">Add a task</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-field-label",
+            "target": [
+              "label"
+            ],
+            "html": "<label class=\"tm-field-label\" for=\":r0:-new-task\">New task</label>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-input",
+            "target": [
+              "#\\:r0\\:-new-task"
+            ],
+            "html": "<input id=\":r0:-new-task\" class=\"tm-input\" type=\"text\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#fffef8",
+              "contrastRatio": 14.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 14.28"
+          },
+          {
+            "selector": ".tm-add-button",
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.16,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.16"
+          },
+          {
+            "selector": ".tm-board-title",
+            "target": [
+              "#\\:r0\\:-board-title"
+            ],
+            "html": "<h2 class=\"tm-board-title\" id=\":r0:-board-title\">Task list</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-All"
+            ],
+            "html": "<button id=\":r0:-filter-All\" type=\"button\" class=\"tm-filter-button\" aria-label=\"All\" aria-pressed=\"true\" aria-describedby=\":r0:-count-All\">All <span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span></button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-All"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Pending"
+            ],
+            "html": "<button id=\":r0:-filter-Pending\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Pending\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Pending\">Pending <span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Pending"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Completed"
+            ],
+            "html": "<button id=\":r0:-filter-Completed\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Completed\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Completed\">Completed <span class=\"tm-filter-count\" id=\":r0:-count-Completed\">1</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Completed"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Completed\">1</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-item-title",
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "12.9pt (17.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-status",
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">✅ Completed</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.7pt (12.88px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-toggle-button",
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-toggle-button tm-toggle-button--undo\">Undo</button>",
+            "data": {
+              "fgColor": "#243c30",
+              "bgColor": "#fffef8",
+              "contrastRatio": 11.78,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.78"
+          },
+          {
+            "selector": ".tm-edit-button",
+            "target": [
+              "#\\:r0\\:-edit-1"
+            ],
+            "html": "<button id=\":r0:-edit-1\" type=\"button\" class=\"tm-edit-button\">Edit</button>",
+            "data": {
+              "fgColor": "#153c33",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 11.22,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.22"
+          },
+          {
+            "selector": ".tm-delete-button",
+            "target": [
+              ".tm-delete-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-delete-button\">Delete</button>",
+            "data": {
+              "fgColor": "#843d31",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 7.19,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 7.19"
+          }
+        ],
+        "incomplete": [],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-summary",
+          "text": "1 of 1 task completed",
+          "foregroundRGB": [
+            245,
+            247,
+            231
+          ],
+          "worstBackgroundRGB": [
+            21,
+            60,
+            51
+          ],
+          "minimum": 11.205,
+          "maximum": 11.205,
+          "sampledPixels": 994,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            21,
+            60,
+            51
+          ],
+          "minimum": 12.167,
+          "maximum": 12.167,
+          "sampledPixels": 508,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ],
+      "toggleHoverAxe": {
+        "violations": [],
+        "passes": [
+          {
+            "selector": ".tm-brand",
+            "target": [
+              ".tm-brand"
+            ],
+            "html": "<div class=\"tm-brand\"><span class=\"tm-brand-mark\" aria-hidden=\"true\"></span>Study workspace</div>",
+            "data": {
+              "fgColor": "#ebf3d7",
+              "bgColor": "#153c33",
+              "contrastRatio": 10.62,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.62"
+          },
+          {
+            "selector": ".tm-title",
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">Task Manager</h1>",
+            "data": {
+              "fgColor": "#fffef8",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.04,
+              "fontSize": "57.6pt (76.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.04"
+          },
+          {
+            "selector": ".tm-summary",
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">1 of 1 task completed</p>",
+            "data": {
+              "fgColor": "#f5f7e7",
+              "bgColor": "#153c33",
+              "contrastRatio": 11.2,
+              "fontSize": "11.9pt (15.84px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.2"
+          },
+          {
+            "selector": ".tm-form-title",
+            "target": [
+              "#\\:r0\\:-compose-title"
+            ],
+            "html": "<h2 class=\"tm-form-title\" id=\":r0:-compose-title\">Add a task</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-field-label",
+            "target": [
+              "label"
+            ],
+            "html": "<label class=\"tm-field-label\" for=\":r0:-new-task\">New task</label>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#e9efdf",
+              "contrastRatio": 12.28,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.28"
+          },
+          {
+            "selector": ".tm-input",
+            "target": [
+              "#\\:r0\\:-new-task"
+            ],
+            "html": "<input id=\":r0:-new-task\" class=\"tm-input\" type=\"text\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#fffef8",
+              "contrastRatio": 14.28,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 14.28"
+          },
+          {
+            "selector": ".tm-add-button",
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#153c33",
+              "contrastRatio": 12.16,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 12.16"
+          },
+          {
+            "selector": ".tm-board-title",
+            "target": [
+              "#\\:r0\\:-board-title"
+            ],
+            "html": "<h2 class=\"tm-board-title\" id=\":r0:-board-title\">Task list</h2>",
+            "data": {
+              "fgColor": "#152e29",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 13.31,
+              "fontSize": "29.8pt (39.68px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 13.31"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-All"
+            ],
+            "html": "<button id=\":r0:-filter-All\" type=\"button\" class=\"tm-filter-button\" aria-label=\"All\" aria-pressed=\"true\" aria-describedby=\":r0:-count-All\">All <span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span></button>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-All"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-All\">1</span>",
+            "data": {
+              "fgColor": "#103228",
+              "bgColor": "#d9ee86",
+              "contrastRatio": 10.95,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.95"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Pending"
+            ],
+            "html": "<button id=\":r0:-filter-Pending\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Pending\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Pending\">Pending <span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Pending"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Pending\">0</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-button",
+            "target": [
+              "#\\:r0\\:-filter-Completed"
+            ],
+            "html": "<button id=\":r0:-filter-Completed\" type=\"button\" class=\"tm-filter-button\" aria-label=\"Completed\" aria-pressed=\"false\" aria-describedby=\":r0:-count-Completed\">Completed <span class=\"tm-filter-count\" id=\":r0:-count-Completed\">1</span></button>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-filter-count",
+            "target": [
+              "#\\:r0\\:-count-Completed"
+            ],
+            "html": "<span class=\"tm-filter-count\" id=\":r0:-count-Completed\">1</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.4pt (12.48px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-item-title",
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "12.9pt (17.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-status",
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">✅ Completed</span>",
+            "data": {
+              "fgColor": "#465b51",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 6.73,
+              "fontSize": "9.7pt (12.88px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.73"
+          },
+          {
+            "selector": ".tm-toggle-button",
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-toggle-button tm-toggle-button--undo\">Undo</button>",
+            "data": {
+              "fgColor": "#243c30",
+              "bgColor": "#cddfb7",
+              "contrastRatio": 8.4,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 8.4"
+          },
+          {
+            "selector": ".tm-edit-button",
+            "target": [
+              "#\\:r0\\:-edit-1"
+            ],
+            "html": "<button id=\":r0:-edit-1\" type=\"button\" class=\"tm-edit-button\">Edit</button>",
+            "data": {
+              "fgColor": "#153c33",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 11.22,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 11.22"
+          },
+          {
+            "selector": ".tm-delete-button",
+            "target": [
+              ".tm-delete-button"
+            ],
+            "html": "<button type=\"button\" class=\"tm-delete-button\">Delete</button>",
+            "data": {
+              "fgColor": "#843d31",
+              "bgColor": "#f7f6ee",
+              "contrastRatio": 7.19,
+              "fontSize": "10.1pt (13.44px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 7.19"
+          }
+        ],
+        "incomplete": [],
+        "inapplicable": []
+      }
+    }
+  }
+}

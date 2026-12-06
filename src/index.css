@@ -1,24 +1,68 @@
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  color-scheme: light;
+  --paper: #f7f6ee;
+  --sheet: #fffef8;
+  --ink: #152e29;
+  --forest: #153c33;
+  --forest-deep: #103228;
+  --muted: #465b51;
+  --rule: #c9cfc0;
+  --rule-strong: #788777;
+  --lime: #d9ee86;
+  --soft: #e8eedb;
+  --serif: Georgia, "Noto Serif", "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.45;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f0f4ff 0%, #e8eaf6 100%);
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #9a500f;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 #root {
   min-height: 100vh;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 2rem 1rem;
 }

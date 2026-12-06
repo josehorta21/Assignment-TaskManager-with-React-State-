@@ -1,0 +1,41 @@
+name: AD361 quality checks
+
+on:
+  pull_request:
+    branches: [main, ad361/final-qa]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: qa/black-box-requirements.txt
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          python -m pip install -r qa/black-box-requirements.txt
+          python -m playwright install --with-deps chromium firefox
+      - name: Run the quality checks
+        run: python qa/verify.py --output "$RUNNER_TEMP/ad361-results"
+      - name: Preserve reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ad361-test-evidence
+          path: ${{ runner.temp }}/ad361-results
+          if-no-files-found: warn
