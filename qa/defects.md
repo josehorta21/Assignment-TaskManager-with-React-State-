@@ -8,9 +8,9 @@ D-01 and D-02 were observed on the original React application at commit `2fd99fe
 | D-02 | [#3 · Keyboard composition](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/3) | Development version        | BB-10, WB-07, WB-09                                                       |
 | D-03 | [#4 · Mobile layout](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/4)        | First QA snapshot          | [Reproduction, severity, priority and 18 confirmations](reflow.md)        |
 | D-04 | [#5 · Text contrast](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/5)        | First QA snapshot          | [Reproduction, severity, priority and contrast measurements](contrast.md) |
-| D-05 | Test suite fails on Node 25+                                                                                  | Windows hands-on run (Nha) | `npm test` with Node 24 or the workaround flag                            |
+| D-05 | Windows test setup failure with reported Node 26.13.0 | Windows hands-on run (Nha) | Failure screenshot; workaround success reported, confirmation output pending |
 
-D-01 to D-04 passed the documented tests on the QA branch. D-05 is a test-environment issue found during the Windows run (-Nha). [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) tracks integration into main.
+D-01 to D-04 passed the documented tests on the QA branch. D-05 records a test-environment failure reported by Nha on a runtime outside the README's Node 22/24 guidance. Its successful workaround output remains to be attached. [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) tracks integration into main.
 
 ## D-01 · Completing one task also completes its neighbor
 
@@ -56,25 +56,31 @@ Run `python qa/black-box.py --case BB-09` against the app at its default local U
 
 Run `python qa/black-box.py --case BB-10` against the running app. See the two observations in the [original browser run](evidence/black-box-baseline.json) and [corrected browser run](evidence/black-box-final.json). For the source changes to both defects, compare the [original component](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/blob/2fd99fe9c6d09f6c7e5fb36756bca241d5368754/src/TaskManager.jsx) with the [corrected component](../src/TaskManager.jsx).
 
-## D-05 · Test suite fails on Node 25 and newer (Nha Pham)
+## D-05 · Windows test setup failure with reported Node 26.13.0 (Nha Pham)
 
-| Field            | Report                                                                                                                                                                                                                       |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Related evidence | My Windows run of `npm run lint`, `npm test` and `npm run coverage` (all 39 automated tests)                                                                                                                                 |
-| Environment      | Windows 11 Pro, Node.js v26.13.0 npm v11.20.0 VS Code terminal (PowerShell), branch `ad361/final-qa`                                                                                                                                     |
-| Expected         | All 39 tests pass and coverage reports 100%, the same as the recorded Linux runs.                                                                                                                                            |
-| Actual           | All 4 test files and all 39 tests failed before any test logic ran. Error: `TypeError: Cannot read properties of undefined (reading 'clear')` at `tests/TaskManager.upgrade.test.jsx:6`, `window.localStorage.clear()`.      |
-| Severity         | **Medium.** The app itself still works, but nobody on this Node version can verify it with the test suite.                                                                                                                   |
-| Priority         | **High.** Our live demo runs `npm test -- -t WB-06`, so this would break the demo on a newer Node version.                                                                                                                   |
-| Root cause       | Node 25 adds its own built-in `localStorage`, which conflicts with the jsdom test environment, so `window.localStorage` is undefined in the tests. The project does not say which Node version is required.                  |
-| Correction       | Workaround: run `$env:NODE_OPTIONS="--no-experimental-webstorage"` before `npm test`. Long-term fix: use Node 24 LTS, and add `"engines": { "node": ">=22 <25" }` to `package.json` so the required version is written down. |
-| Status           | **Workaround found.** With the workaround, 39/39 passed and coverage was 100%                                                                                                                                                |
+| Field | Report |
+| --- | --- |
+| Related evidence | Nha reported running `npm run lint`, `npm test` and `npm run coverage`. The attached screenshot shows the failing `npm run coverage` invocation. |
+| Environment (reported) | Windows 11 Pro, Node.js v26.13.0, npm v11.20.0, VS Code terminal (PowerShell), branch `ad361/final-qa`. The exact tested commit was not recorded. The screenshot does not show the Node/npm versions. |
+| Expected | Reproduce the reference result of 39 passing tests and the recorded source coverage. The documented setup uses Node 22 or 24; this Windows run used a different major version. |
+| Actual | The screenshot shows four failed test files and 39 failed tests. The visible failure is in `beforeEach`, at `window.localStorage.clear()` in `tests/TaskManager.upgrade.test.jsx:6`: `TypeError: Cannot read properties of undefined (reading 'clear')`. |
+| Severity | **Medium.** Test setup failed in the reported environment. Nha's separate browser Delete and Undo workflow passed. |
+| Priority | **High for demo preparation.** Use the documented Node 22/24 setup and confirm `npm test -- -t WB-06` on the actual presentation computer. |
+| Likely explanation | Node's built-in Web Storage globals can interact with Vitest's jsdom global-copying behavior. The symptom matches the upstream report linked below; this review did not independently isolate the cause on Nha's Windows installation. |
+| Existing runtime guidance | The [README](../README.md#start-the-application) already specifies Node 22 or 24, and [CI](../.github/workflows/ad361-qa.yml) explicitly selects Node 22. `package.json` does not declare an `engines` range. |
+| Reported workaround | Nha reports that setting `$env:NODE_OPTIONS="--no-experimental-webstorage"` in PowerShell before rerunning the tests restored 39/39 passes and 100% coverage. Successful output has not yet been attached. |
+| Proposed follow-up | Consider an `engines` declaration such as `"node": "22.x || 24.x"` and a local runtime-version file aligned with the supported setup. These changes are proposals, not implemented fixes in this PR. |
+| Status | **Failure captured; workaround success reported by Nha, confirmation output pending.** The independent Linux/Node 22 CI result does not confirm the workaround on Windows/Node 26. |
 
-**Reproduction**
+**Scope of the explanation**
 
-1. Install Node.js 25 or newer and check it with `node -v`.
-2. On the `ad361/final-qa` branch, run `npm ci`, then `npm test`.
-3. All 39 tests fail with the `localStorage` error above.
-4. Run `$env:NODE_OPTIONS="--no-experimental-webstorage"`, then run `npm test` again and compare the results.
+[Node's documentation](https://nodejs.org/download/release/v25.9.0/docs/api/globals.html#localstorage) records Web Storage as introduced in Node 22.4.0 and enabled by default in Node 25.0.0. The [upstream Vitest report](https://github.com/vitest-dev/vitest/issues/10867) describes how existing Node globals can prevent jsdom's storage properties from being copied into the test environment. This supports the compatibility explanation, but the evidence here does not establish failure across every Node version 25 and newer.
 
-Screenshot of the failure: [nha-windows-node-failure.png](evidence/nha-windows-node-failure.png)
+**Reproduction and confirmation record to complete**
+
+1. In the reported Windows environment, record `node -v`, `npm -v` and `git rev-parse HEAD` before running the tests.
+2. Run `npm ci`, then `npm run coverage`, and retain the output to compare with the attached failure screenshot.
+3. To check Nha's reported workaround on that environment, record the current `NODE_OPTIONS` value, set `$env:NODE_OPTIONS="--no-experimental-webstorage"`, and rerun `npm test` and `npm run coverage`. Restore the previous environment value afterward.
+4. Attach the commands, runtime versions, 39/39 test result and coverage summary. Until that output is available, retain the distinction between Nha's reported recovery and independently verified results.
+
+Screenshot of the failure: [nha-windows-node-failure.png](evidence/nha-windows-node-failure.png). Separate automated review evidence: [PR #6 verification](pr6-verification.md).

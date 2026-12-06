@@ -122,8 +122,10 @@ Against a running production build, execute `python qa/workspace-journeys.py --b
 
 **Technique:** State transition testing (pending → completed → deleted → restored)
 **Related automated case:** WF-05
-**Date:** 2026-12-06 **OS:** Windows 11 Pro **Browser:** Brave
-**Build:** branch `ad361/final-qa`, `npm run dev`, fresh private window
+**Date:** 2026-12-06 **OS:** Windows 11 Pro **Browser:** Brave (version not recorded)
+**Build:** branch `ad361/final-qa`, `npm run dev`, fresh private window; exact tested commit SHA not recorded
+
+**Traceability:** These are Nha's reported observations from her original run. The browser version and tested commit remain to be supplied from that run, or captured in a dated rerun. The later PR head is not assumed to be the revision she tested.
 
 | Step | Action                      | Expected                                                         | Actual  | Pass/Fail |
 | ---- | --------------------------- | ---------------------------------------------------------------- | ------- | --------- |
@@ -134,4 +136,6 @@ Against a running production build, execute `python qa/workspace-journeys.py --b
 | 5    | Click Undo deletion         | Outline, Slides, Review, Rehearse; only Slides completed; 1 of 4 | Matched | PASS      |
 | 6    | Refresh the page            | Same order and status as step 5                                  | Matched | PASS      |
 
-**Result:** 6 of 6 passed. Undo deletion returned Slides to its original position between Outline and Review and kept its completed status, even after a new task was added before undoing. This matches the automated WF-05 result.
+**Result:** All six manual checkpoints passed within this one Delete and Undo workflow. Undo deletion returned Slides to its original position between Outline and Review and kept its completed status, even after a new task was added before undoing. This matches the core functional sequence in automated WF-05.
+
+**Independent confirmation:** A separate automated review replay of PR head `802f9d0248ea1f06dc547da6d9dd6077a772cd42` passed the same six-step sequence on a Linux/Chromium production build, including order, individual status and the `1 of 4` summary after refresh. The existing WF-05 also passed its focus and single-use undo checks. These results supplement Nha's Windows/Brave observations without filling in her missing environment identifiers. [Review report and execution evidence](pr6-verification.md)
