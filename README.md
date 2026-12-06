@@ -49,7 +49,7 @@ These before-and-after measurements describe the [audited revision](https://gith
 | Independent state model | Tested on the corrected branch | **105/105** post-action comparisons |
 | Mutation testing | Unchanged reference passed 9/9 | **7/7** selected faults detected |
 
-The [quality assessment](qa/quality-report.md) links findings, raw evidence, requirements and outstanding checks. The [defect register](qa/defects.md) links four tracked issues. The screenshots show the actual UI before and after a single toggle and before and after the mobile layout fix.
+The [quality assessment](qa/quality-report.md) links findings, raw evidence, requirements and outstanding checks. The [defect register](qa/defects.md) links the four original tracked issues and records Nha's additional Windows test-environment finding, D-05. The screenshots show the actual UI before and after a single toggle and before and after the mobile layout fix. [Nha's manual Delete and Undo check](qa/black-box.md#hands-on-check-delete-and-undo-nha-pham) and the [PR #6 verification](qa/pr6-verification.md) add independent observations and a reproducible review record.
 
 ## Run the full check
 
@@ -78,8 +78,8 @@ The runner builds the app, serves the production assets on a temporary local por
 | Internal paths, branches and loop iterations | [White-box report](qa/white-box.md) · [Automated tests](tests/TaskManager.test.jsx) |
 | Expanded workspace | [Current results and limits](qa/workspace-release.md) · [Persistence, filters, editing and recovery](qa/workspace-journeys.py) |
 | Code coverage at the audit milestone | [Coverage summary](qa/evidence/coverage/summary.txt) · [LCOV report](qa/evidence/coverage/lcov.info) |
-| Defect management | [Four tracked defects with repro steps, severity and confirmations](qa/defects.md) |
-| Focused AI use | [Three complete prompts, decisions and verification](qa/ai-use.md) |
+| Defect management | [Four original tracked defects and the additional Windows test-environment finding](qa/defects.md) |
+| Focused AI use | [Original review prompts and Nha's formatting/requirements record](qa/ai-use.md) |
 | Assessment and presentation | [Quality report](qa/quality-report.md) · [Editable PowerPoint](qa/presentation/task-manager-testing.pptx) · [Classroom PDF](qa/presentation/task-manager-testing.pdf) · [Offline presentation](qa/presentation/task-manager-testing.html) |
 | Team participation and demonstration | [Partner contribution record](qa/contributions.md) · [Live demo guide](qa/presentation/presenter-guide.md) |
 

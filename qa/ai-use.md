@@ -37,3 +37,22 @@ These three focused prompts were sent to an AI reviewer during this project. The
 **Response and decision.** Accepted the distinction between executed instrumented paths and real keyboard behavior. The browser test proves what happens when the event carries the tested signal. The order in which a real OS/browser emits composition end and Enter can differ. The original audit proposed a Japanese candidate-selection sequence with separate expected observations after candidate confirmation and after actual submission. It remains a possible future check. Rejected any claim of physical IME compatibility until someone records that run.
 
 **Verification.** The coverage report names exactly two files. BB-10 captures the intermediate draft and the subsequent row, and WB-09 separately checks key code 229. Physical input remains unverified. [Coverage scope](white-box.md) · [Current team proposal](contributions.md)
+
+## 4 · Formatting, cleanup and requirements check (Nha Pham)
+
+**Complete prompt**
+
+> give me a complete to do list of deliverables based on assignment requirements. 
+
+I pasted the full Final Project requirements in the same message.
+
+**Activity it supported.** Formatting and cleaning up my write-ups, and checking that my work was complete and met the requirements.
+
+**Context I gave.** The Final Project instructions, our repo link and branch (`ad361/final-qa`).
+
+**How I used it.** I used AI to format my results into clean tables that match the rest of our docs, to clean up my wording so it was clear and easy to read, and to go through the requirements one by one to make sure my part was complete and nothing was missing.
+
+**What I accepted, revised or rejected.**
+- **Accepted:** the table layouts and the cleaned-up wording, since they matched the format José already used.
+- **Revised:** I filled in my own results, environment and details. The AI only helped with the format, not what I observed.
+- **Rejected:** anything I couldn't confirm myself. I checked the requirements list against our actual files before trusting it.
