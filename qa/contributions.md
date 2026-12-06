@@ -23,4 +23,4 @@ José and Nha can each branch from the QA changes, commit their own observations
 | Member                     | Date                         | Commit or PR               | Independent test or document change                             | Review or demo evidence |
 | -------------------------- | ---------------------------- | -------------------------- | --------------------------------------------------------------- | ----------------------- |
 | José Antonio Horta Herrera | Pending student verification | Pending personal follow-up | Pending                                                         | Pending                 |
-| Nha Pham                   | 2026-12-06                   | PR pending                 | Hands-on Delete and Undo check added to black-box.md (6/6 pass) | Will review José's PR   |
+| Nha Pham                   | 2026-12-06                   | PR #6                      | Hands-on Delete and Undo check added to black-box.md (6/6 pass) | Will review José's PR   |
