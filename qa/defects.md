@@ -2,13 +2,13 @@
 
 D-01 and D-02 were observed on the original React application at commit `2fd99fe9c6d09f6c7e5fb36756bca241d5368754`. Each confirmation uses the same stimulus and expected behavior as the original failing test. The reports describe the browser conditions explicitly so another reviewer can reproduce them.
 
-| ID   | Tracked issue                                                                                                 | Baseline                   | Confirmation evidence                                                     |
-| ---- | ------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------- |
-| D-01 | [#2 · Row identity](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/2)         | Development version        | BB-09, WB-06                                                              |
-| D-02 | [#3 · Keyboard composition](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/3) | Development version        | BB-10, WB-07, WB-09                                                       |
-| D-03 | [#4 · Mobile layout](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/4)        | First QA snapshot          | [Reproduction, severity, priority and 18 confirmations](reflow.md)        |
-| D-04 | [#5 · Text contrast](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/5)        | First QA snapshot          | [Reproduction, severity, priority and contrast measurements](contrast.md) |
-| D-05 | Windows test setup failure with reported Node 26.13.0 | Windows hands-on run (Nha) | Failure screenshot; workaround success reported, confirmation output pending |
+| ID   | Tracked issue                                                                                                 | Baseline                   | Confirmation evidence                                                        |
+| ---- | ------------------------------------------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------------------------- |
+| D-01 | [#2 · Row identity](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/2)         | Development version        | BB-09, WB-06                                                                 |
+| D-02 | [#3 · Keyboard composition](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/3) | Development version        | BB-10, WB-07, WB-09                                                          |
+| D-03 | [#4 · Mobile layout](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/4)        | First QA snapshot          | [Reproduction, severity, priority and 18 confirmations](reflow.md)           |
+| D-04 | [#5 · Text contrast](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/5)        | First QA snapshot          | [Reproduction, severity, priority and contrast measurements](contrast.md)    |
+| D-05 | Windows test setup failure with reported Node 26.13.0                                                         | Windows hands-on run (Nha) | Failure screenshot; workaround success reported, confirmation output pending |
 
 D-01 to D-04 passed the documented tests on the QA branch. D-05 records a test-environment failure reported by Nha on a runtime outside the README's Node 22/24 guidance. Its successful workaround output remains to be attached. [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) tracks integration into main.
 
@@ -58,19 +58,19 @@ Run `python qa/black-box.py --case BB-10` against the running app. See the two o
 
 ## D-05 · Windows test setup failure with reported Node 26.13.0 (Nha Pham)
 
-| Field | Report |
-| --- | --- |
-| Related evidence | Nha reported running `npm run lint`, `npm test` and `npm run coverage`. The attached screenshot shows the failing `npm run coverage` invocation. |
-| Environment (reported) | Windows 11 Pro, Node.js v26.13.0, npm v11.20.0, VS Code terminal (PowerShell), branch `ad361/final-qa`. The exact tested commit was not recorded. The screenshot does not show the Node/npm versions. |
-| Expected | Reproduce the reference result of 39 passing tests and the recorded source coverage. The documented setup uses Node 22 or 24; this Windows run used a different major version. |
-| Actual | The screenshot shows four failed test files and 39 failed tests. The visible failure is in `beforeEach`, at `window.localStorage.clear()` in `tests/TaskManager.upgrade.test.jsx:6`: `TypeError: Cannot read properties of undefined (reading 'clear')`. |
-| Severity | **Medium.** Test setup failed in the reported environment. Nha's separate browser Delete and Undo workflow passed. |
-| Priority | **High for demo preparation.** Use the documented Node 22/24 setup and confirm `npm test -- -t WB-06` on the actual presentation computer. |
-| Likely explanation | Node's built-in Web Storage globals can interact with Vitest's jsdom global-copying behavior. The symptom matches the upstream report linked below; this review did not independently isolate the cause on Nha's Windows installation. |
-| Existing runtime guidance | The [README](../README.md#start-the-application) already specifies Node 22 or 24, and [CI](../.github/workflows/ad361-qa.yml) explicitly selects Node 22. `package.json` does not declare an `engines` range. |
-| Reported workaround | Nha reports that setting `$env:NODE_OPTIONS="--no-experimental-webstorage"` in PowerShell before rerunning the tests restored 39/39 passes and 100% coverage. Successful output has not yet been attached. |
-| Proposed follow-up | Consider an `engines` declaration such as `"node": "22.x || 24.x"` and a local runtime-version file aligned with the supported setup. These changes are proposals, not implemented fixes in this PR. |
-| Status | **Failure captured; workaround success reported by Nha, confirmation output pending.** The independent Linux/Node 22 CI result does not confirm the workaround on Windows/Node 26. |
+| Field                     | Report                                                                                                                                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Related evidence          | Nha reported running `npm run lint`, `npm test` and `npm run coverage`. The attached screenshot shows the failing `npm run coverage` invocation.                                                                                                         |
+| Environment (reported)    | Windows 11 Pro, Node.js v26.13.0, npm v11.20.0, VS Code terminal (PowerShell), branch `ad361/final-qa`. The exact tested commit was not recorded. The screenshot does not show the Node/npm versions.                                                    |
+| Expected                  | Reproduce the reference result of 39 passing tests and the recorded source coverage. The documented setup uses Node 22 or 24; this Windows run used a different major version.                                                                           |
+| Actual                    | The screenshot shows four failed test files and 39 failed tests. The visible failure is in `beforeEach`, at `window.localStorage.clear()` in `tests/TaskManager.upgrade.test.jsx:6`: `TypeError: Cannot read properties of undefined (reading 'clear')`. |
+| Severity                  | **Medium.** Test setup failed in the reported environment. Nha's separate browser Delete and Undo workflow passed.                                                                                                                                       |
+| Priority                  | **High for demo preparation.** Use the documented Node 22/24 setup and confirm `npm test -- -t WB-06` on the actual presentation computer.                                                                                                               |
+| Likely explanation        | Node's built-in Web Storage globals can interact with Vitest's jsdom global-copying behavior. The symptom matches the upstream report linked below; this review did not independently isolate the cause on Nha's Windows installation.                   |
+| Existing runtime guidance | The [README](../README.md#start-the-application) already specifies Node 22 or 24, and [CI](../.github/workflows/ad361-qa.yml) explicitly selects Node 22. `package.json` does not declare an `engines` range.                                            |
+| Reported workaround       | Nha reports that setting `$env:NODE_OPTIONS="--no-experimental-webstorage"` in PowerShell before rerunning the tests restored 39/39 passes and 100% coverage. Successful output has not yet been attached.                                               |
+| Proposed follow-up        | Consider an `engines` declaration such as `"node": "22.x                                                                                                                                                                                                 |     | 24.x"` and a local runtime-version file aligned with the supported setup. These changes are proposals, not implemented fixes in this PR. |
+| Status                    | **Workaround confirmed.** With the flag set, 39/39 tests passed on Windows 11 Pro / Node v26.13.0 (see confirmation below). Long-term fix: use Node 22 or 24 as the README says.                                                                         |
 
 **Scope of the explanation**
 
@@ -84,3 +84,8 @@ Run `python qa/black-box.py --case BB-10` against the running app. See the two o
 4. Attach the commands, runtime versions, 39/39 test result and coverage summary. Until that output is available, retain the distinction between Nha's reported recovery and independently verified results.
 
 Screenshot of the failure: [nha-windows-node-failure.png](evidence/nha-windows-node-failure.png). Separate automated review evidence: [PR #6 verification](pr6-verification.md).
+**Workaround confirmation (Nha, 2026-12-07):** Windows 11 Pro, Node v26.13.0, commit `b23a15d`. I set `$env:NODE_OPTIONS="--no-experimental-webstorage"` and reran the tests. Result: 39/39 passed, coverage 100%. Output: [test run](evidence/nha-d05-workaround-test.txt) · [coverage run](evidence/nha-d05-workaround-coverage.txt)
+Screenshots of rerun evidence:
+
+- Coverage [nha-rerun-coverage](evidence/nha-rerun-coverage.png)
+- Test [nha-rerun-test](evidence/nha-rerun-test.png)
