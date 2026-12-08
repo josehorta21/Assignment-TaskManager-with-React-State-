@@ -2,7 +2,7 @@
 
 **Team:** José Antonio Horta Herrera and Nha Pham
 
-The technical evidence supports demonstrating the [study workspace](../README.md#try-the-study-workspace) with the documented Node 22 or 24 setup. A student can rename a task, see it move between Pending and Completed, restore it after deletion, and recover the saved list after a reload. The [product revision](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/commit/1479fb427c54359ae268d7e981a90a90049397c2) extends José’s existing React application. The [original audit](quality-report.md) retains the separate before-and-after evidence for its four defects. The remaining personal reviews and paired demonstration are tracked in the [contribution record](contributions.md).
+The technical evidence supports demonstrating the [study workspace](../README.md#try-the-study-workspace) with the documented Node 22 or 24 setup. A student can rename a task, see it move between Pending and Completed, restore it after deletion, and recover the saved list after a reload. The [product revision](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/commit/1479fb427c54359ae268d7e981a90a90049397c2) extends José’s existing React application. The [original audit](quality-report.md) retains the separate before-and-after evidence for its four defects. The remaining personal Mac check and paired demonstration are tracked in the [contribution record](contributions.md).
 
 ## Results on the expanded application
 
@@ -31,7 +31,13 @@ Nha's [PR #6](https://github.com/josehorta21/Assignment-TaskManager-with-React-S
 
 The [review evidence](evidence/pr6-wf05-review.json) records exact revisions, runtime versions, expected and observed values, and the CI artifact identity. Together, these results support the Delete and Undo workflow, including restoring the middle row after a later addition and preserving the restored state on reload.
 
-[D-05](defects.md) remains a test-environment compatibility finding. The attached Windows screenshot supports the failure in test setup at `window.localStorage.clear()`. Nha reported a successful workaround, but its successful output was not attached to the reviewed original PR head. Use the documented Node 22 or 24 environment for the demo; keep the Windows workaround confirmation and broader runtime-support work separate from the verified application behavior.
+[D-05](defects.md) remains a test-environment compatibility finding. The attached Windows screenshot supports the failure in test setup at `window.localStorage.clear()`. Successful workaround output was absent from the original PR #6 review and was subsequently supplied in PR #7, as recorded below. Use the documented Node 22 or 24 environment for the demo; the Windows workaround confirmation does not establish support for every newer Node version.
+
+## December 7 follow-up evidence and peer review
+
+In [PR #7](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/7), Nha recorded a separate dated rerun on Windows 11 Pro, Brave 1.100.62 (Chromium 158.0.8127.108), at commit `b23a15de343d448152811d36d9a7dcc65d2cc3f8`. All six Delete and Undo checkpoints passed. With the reported Node 26.13.0 workaround set, the attached [test transcript](evidence/nha-d05-workaround-test.txt) shows 39/39 passing tests, and the [coverage transcript](evidence/nha-d05-workaround-coverage.txt) reports 100%: 378/378 statements and lines, 172/172 branches and 34/34 functions. These are the Windows run's measured totals; the earlier Linux coverage totals above remain historical evidence.
+
+Nha also submitted an [official approval of PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1#pullrequestreview-6235373603), reporting lint, the full test suite, coverage, WB-06, the ID-fix inspection and a review of the project documents. The [contribution record](contributions.md) links her follow-up commit and José's posted PR #6 review comment. The original December 6 observations remain unchanged; the new browser and commit identifiers describe the December 7 rerun.
 
 ## Show an edge case live
 
@@ -42,4 +48,4 @@ Open two tabs at the same local app address. In tab A, add **Review slides** and
 - Storage belongs to a browser profile and origin. Same-origin tabs synchronize through storage events. Web Locks serialize simultaneous writes where supported. Without Web Locks, simultaneous changes in different tabs have best-effort ordering. Two edits to the same title use the last saved title.
 - If storage is unreadable, blocked or full, the app warns that changes last only in the current tab. It preserves unreadable data. Undo deletion retains the most recent removal in that tab until it is used, replaced or the page reloads.
 - Linux Chromium and Firefox covered the functional journeys. Nha added a manual Windows/Brave observation for Delete and Undo. Chromium viewport emulation covered mobile widths. Physical phones, Safari, screen readers and native input-method behavior still need independent observations.
-- Nha's manual contribution and four original commits are recorded. José's personal Mac observation, Nha's review of PR #1, and both students' presentation participation remain pending in the [contribution record](contributions.md). Passing technical checks do not establish completion of those team requirements.
+- Nha's original contribution, dated rerun, successful workaround output and approval of PR #1 are recorded. José's personal Mac observation and both students' presentation participation remain pending in the [contribution record](contributions.md). Passing technical checks and peer approval do not establish completion of those remaining activities.

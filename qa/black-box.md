@@ -125,7 +125,7 @@ Against a running production build, execute `python qa/workspace-journeys.py --b
 **Date:** 2026-12-06 **OS:** Windows 11 Pro **Browser:** Brave (version not recorded)
 **Build:** branch `ad361/final-qa`, `npm run dev`, fresh private window; exact tested commit SHA not recorded
 
-**Traceability:** These are Nha's reported observations from her original run. The browser version and tested commit remain to be supplied from that run, or captured in a dated rerun. The later PR head is not assumed to be the revision she tested.
+**Traceability:** These are Nha's reported observations from her original run. The December 7 rerun below records its own browser version and tested commit. The original December 6 identifiers are unknown.
 
 | Step | Action                      | Expected                                                         | Actual  | Pass/Fail |
 | ---- | --------------------------- | ---------------------------------------------------------------- | ------- | --------- |
@@ -139,3 +139,5 @@ Against a running production build, execute `python qa/workspace-journeys.py --b
 **Result:** All six manual checkpoints passed within this one Delete and Undo workflow. Undo deletion returned Slides to its original position between Outline and Review and kept its completed status, even after a new task was added before undoing. This matches the core functional sequence in automated WF-05.
 
 **Independent confirmation:** A separate automated review replay of PR head `802f9d0248ea1f06dc547da6d9dd6077a772cd42` passed the same six-step sequence on a Linux/Chromium production build, including order, individual status and the `1 of 4` summary after refresh. The existing WF-05 also passed its focus and single-use undo checks. These results supplement Nha's Windows/Brave observations without filling in her missing environment identifiers. [Review report and execution evidence](pr6-verification.md)
+
+**Dated rerun (2026-12-07):** I reran the same six steps to record the details missing from my first run. Windows 11 Pro, Brave v.1.100.62 Chromium: 158.0.8127.108, commit `b23a15d`, `npm run dev`, fresh private window. Result: 6/6 passed. [Screenshot](evidence/nha-rerun-2026-12-07.png)
