@@ -125,7 +125,7 @@ Against a running production build, execute `python qa/workspace-journeys.py --b
 **Date:** 2026-12-06 **OS:** Windows 11 Pro **Browser:** Brave (version not recorded)
 **Build:** branch `ad361/final-qa`, `npm run dev`, fresh private window; exact tested commit SHA not recorded
 
-**Traceability:** These are Nha's reported observations from her original run. The browser version and tested commit remain to be supplied from that run, or captured in a dated rerun. The later PR head is not assumed to be the revision she tested.
+**Traceability:** These are Nha's reported observations from her original run. The December 7 rerun below records its own browser version and tested commit. The original December 6 identifiers are unknown.
 
 | Step | Action                      | Expected                                                         | Actual  | Pass/Fail |
 | ---- | --------------------------- | ---------------------------------------------------------------- | ------- | --------- |
