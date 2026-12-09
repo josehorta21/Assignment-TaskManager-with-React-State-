@@ -97,7 +97,7 @@ const evidence = {
   applied: outcomes.length, killed, survived: outcomes.length - killed, scorePercent: 100 * killed / outcomes.length,
   mutants: outcomes,
 };
-const outputPath = process.argv[2] ? resolve(process.argv[2]) : join(project, 'qa', 'evidence', 'upgrade-mutations.json');
+const outputPath = process.argv[2] ? resolve(process.argv[2]) : join(project, '.qa-results', 'mutations.json');
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, JSON.stringify(evidence, null, 2) + '\n');
 console.log('Mutation score: ' + killed + '/' + outcomes.length);

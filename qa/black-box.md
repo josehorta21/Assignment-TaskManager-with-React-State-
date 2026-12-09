@@ -73,7 +73,7 @@ python -m playwright install chromium
 python qa/black-box.py
 ```
 
-For the live demonstration, run `python qa/black-box.py --case BB-09`. To use an existing compatible Chromium binary, add `--browser-executable /path/to/chromium`. To keep a fresh run without overwriting the submitted evidence, add `--output /tmp/ad361-ui-run.json`. The runner exits with code 1 for any failed or errored case. To reproduce the baseline, serve a separate checkout of `2fd99fe9c6d09f6c7e5fb36756bca241d5368754` on a second port and give the current runner its URL with `--url`.
+To rerun the row-identity case alone, use `python qa/black-box.py --case BB-09`. To use an existing compatible Chromium binary, add `--browser-executable /path/to/chromium`. To save a separate result, add `--output /tmp/ad361-ui-run.json`. The runner exits with code 1 for any failed or errored case. To reproduce the baseline, serve a separate checkout of `2fd99fe9c6d09f6c7e5fb36756bca241d5368754` on a second port and give the current runner its URL with `--url`.
 
 ## Evidence
 
@@ -97,7 +97,7 @@ Run `python -m playwright install firefox` and then `python qa/black-box.py --br
 
 ## Expanded workspace
 
-The expanded application adds twelve scenarios, each executed against a production build in a fresh browser context. Chromium and Firefox each passed 12/12 with 44 recorded checkpoints per engine. The reports include each checkpoint's expected and observed values. The two-tab tests open a second page inside the same context so the pages share their origin and storage.
+The expanded application adds twelve scenarios, each executed against a production build in a fresh browser context. The archived workspace reports contain 44 checkpoints per browser. After the Firefox fix added a reload assertion to WF-10, [the verified run](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525) passed all 12 workflows and 45 checkpoints in each browser. Each report records the expected and observed values. The two-tab tests open a second page inside the same context so the pages share their origin and storage.
 
 | ID    | Workflow                                                   | Decisive check                                                                                                                       |
 | ----- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -110,13 +110,13 @@ The expanded application adds twelve scenarios, each executed against a producti
 | WF-07 | Use the keyboard at 320 CSS pixels                         | Tab reaches Edit. The editor fits the viewport. Escape restores keyboard focus and the title.                                        |
 | WF-08 | Change a task in two open tabs                             | Creation, completion and deletion propagate across the open tabs.                                                                    |
 | WF-09 | Open a workspace containing unreadable saved data          | The user sees a storage warning and can edit in memory. The existing stored bytes survive untouched.                                 |
-| WF-10 | Submit from two tabs while the shared browser lock is held | Both submissions survive release of the lock. Completing one preserves the other task's status.                                      |
+| WF-10 | Submit from two tabs while the shared browser lock is held | Both submissions survive the lock release and page reload, with each task retaining its own status.                                      |
 | WF-11 | Delete a task that is being edited in another tab          | The old draft closes and a subsequently created task keeps its own title.                                                            |
 | WF-12 | Add from the Completed filter                              | The selected filter stays in place. A visible notice leads to the new task in Pending.                                               |
 
-Against a running production build, execute `python qa/workspace-journeys.py --browser chromium` or `python qa/workspace-journeys.py --browser firefox`. Add `--case WF-05` for the recoverable-deletion demonstration. WF-03 uses synthetic browser composition events. WF-09 seeds an unreadable storage entry and WF-10 controls lock timing to make the recovery and concurrency conditions reproducible.
+Against a running production build, execute `python qa/workspace-journeys.py --browser chromium` or `python qa/workspace-journeys.py --browser firefox`. Add `--case WF-05` to run the recoverable-deletion case alone. WF-03 uses synthetic browser composition events. WF-09 seeds an unreadable storage entry and WF-10 controls lock timing to make the recovery and concurrency conditions reproducible.
 
-[Chromium observations](evidence/workspace-chromium.json) · [Firefox observations](evidence/workspace-firefox.json) · [Current release assessment](workspace-release.md)
+[Archived Chromium observations](evidence/workspace-chromium.json) · [Archived Firefox observations](evidence/workspace-firefox.json) · [Current release assessment](workspace-release.md)
 
 ## Hands-on check: Delete and Undo (Nha Pham)
 

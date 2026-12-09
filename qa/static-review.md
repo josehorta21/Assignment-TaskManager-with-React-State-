@@ -2,7 +2,7 @@
 
 ## Manual review of the original component
 
-**Review target.** [TaskManager.jsx at 2fd99fe](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/blob/2fd99fe9c6d09f6c7e5fb36756bca241d5368754/src/TaskManager.jsx). The inspection traced a title from the input through storage and rendering, then traced a completion click back to the stored row. This is an AI-assisted source reading. José and Nha can independently review the cited lines and record their observations in their pull requests.
+**Review target.** [TaskManager.jsx at 2fd99fe](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/blob/2fd99fe9c6d09f6c7e5fb36756bca241d5368754/src/TaskManager.jsx). The inspection traced a title from the input through storage and rendering, then traced a completion click back to the stored row. This is an AI-assisted source reading. Nha later inspected the ID correction and WB-06 as part of her [review of the shared QA branch](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1#pullrequestreview-6235373603).
 
 | Baseline lines | Inspection question | Finding and recommended action | Disposition |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ npm run lint
 
 ## Current review of persistence and cross-tab edits
 
-This AI-assisted review traced the upgraded component and its storage hook. José and Nha’s own code reviews can be recorded in their pull requests.
+This AI-assisted review traced the upgraded component and its storage hook. The [contribution record](contributions.md) identifies the observations made by each partner.
 
 | Source location | Finding from the current source | Confirmation |
 | --- | --- | --- |
 | `readSavedTasks` and `usePersistentTasks` in [usePersistentTasks.js](../src/usePersistentTasks.js) | Loading performs no writes. An unreadable or unsupported record keeps its original bytes. A failed write keeps the edited list in memory and sets the flag that displays the storage warning. | PS-02a–c, PS-04, PS-05 and WB-23 |
-| `setTasks`, its `allocateId` callback and `addTask` | With Web Locks, each change reads the latest stored list, applies the update and writes inside one lock. The highest issued ID survives deletion and reload. A delayed storage notification rereads the live key. Simultaneous writes lack that cross-tab guarantee when locks are unavailable. | PS-06, PS-07, PS-10 and PS-11 |
+| `setTasks`, its `allocateId` callback and `addTask` | With Web Locks, each change reads the latest stored list, applies the update and writes inside one lock. The lock is released in a later task so Firefox can publish the change before the next writer reads. The highest issued ID survives deletion and reload. A delayed storage notification rereads the live key. Simultaneous writes lack that cross-tab guarantee when locks are unavailable. | PS-06, PS-07, PS-10, PS-11 and [WF-10 after the Firefox fix](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/8) |
 | `toggleTaskCompletion`, `removeTask` and `restoreTask` in [TaskManager.jsx](../src/TaskManager.jsx) | A stale **Complete** click requests the completed state for its row. Deletion captures the row and neighbors from the revision actually updated. Undo uses a surviving neighbor to restore position and keeps a remotely updated title. | WB-14, WB-21 and WB-24 |
 
 ESLint 9.39.1 reported **zero errors and zero warnings** across the four production JavaScript and JSX files with `npm run lint`. Run the focused behavioral checks with `npm test -- tests/Persistence.test.jsx tests/TaskManager.upgrade.test.jsx`. [Persistence tests](../tests/Persistence.test.jsx) · [Component regressions](../tests/TaskManager.upgrade.test.jsx)

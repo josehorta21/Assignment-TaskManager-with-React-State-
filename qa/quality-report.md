@@ -1,6 +1,6 @@
 # Final technical assessment
 
-**Decision.** The audited version passed its technical demonstration criteria. The two functional regression cases failed on the original application in Chromium and Firefox, then passed with the corrections. Two additional defects affected people reading task controls or using a narrow phone. Both have measured before-and-after evidence. Team sign-off and native keyboard verification remain open.
+**Decision.** The audited version passed its technical demonstration criteria. The two functional regression cases failed on the original application in Chromium and Firefox, then passed with the corrections. Two additional defects affected people reading task controls or using a narrow phone. Both have measured before-and-after evidence. The keyboard confirmation used simulated composition events. Native input methods remain outside the recorded scope.
 
 The results below describe the [corrected audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). For the redesigned application, including editing, persistent tasks and recoverable deletion, see the [workspace release assessment](workspace-release.md).
 
@@ -39,6 +39,6 @@ Functional comparisons use the original [development commit](https://github.com/
 | R6 · Controls remain within narrow viewports | RF cases at 320, 375, 480, 481, 768 and 1280 CSS px | D-03 confirmed fixed |
 | R7 · Selected normal-size labels and controls are legible | Three UI states, default/hover controls, gradient samples | D-04 confirmed for measured elements |
 
-## What remains
+## Coverage limits
 
-The Chromium and Firefox functional runs used Linux. Mobile coverage used emulated Chromium viewports. Safari, a physical phone, a screen reader and a native OS input method require separate evidence. The contrast study was scoped to selected normal-size text and controls in light appearance. The large heading on the gradient remains an inconclusive axe finding. The seven hand-selected mutants evaluate the existing assertions for those faults. Each partner still needs to record their own contribution and participate in the demonstration. [Partner record](contributions.md) · [Reproduction instructions](../README.md#run-the-full-check)
+The Chromium and Firefox functional runs used Linux. Mobile coverage used emulated Chromium viewports. Safari, a physical phone, a screen reader and a native OS input method require separate evidence. The contrast study was scoped to selected normal-size text and controls in light appearance. The large heading on the gradient remains an inconclusive axe finding. The seven hand-selected mutants evaluate the existing assertions for those faults. [Recorded partner contributions](contributions.md) · [Reproduction instructions](../README.md#run-the-full-check)

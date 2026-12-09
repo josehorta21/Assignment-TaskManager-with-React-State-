@@ -6,7 +6,7 @@ The test suite mounts the real React application in jsdom and exercises the even
 
 ## Reproduce the results
 
-From the repository root, use Node.js 22 or 24 and run:
+The nine-case results below belong to the [audited revision](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07). The workspace branch includes additional tests. From the root of the revision being checked, use Node.js 22 or 24 and run:
 
 ```sh
 npm ci
@@ -15,7 +15,7 @@ npm run coverage
 npm test -- -t WB-06
 ```
 
-The last command executes the one-test confirmation used in the demonstration. The dependency lock pins the test runner and coverage provider to Vitest 3.2.6. The recorded execution used Node.js 24.22.3, npm 11.19.1, React 18.3.1, Testing Library React 16.3.0 and jsdom 26.1.0 on Linux x86-64.
+The last command selects the row-independence regression. On the workspace branch, coverage is written to `.qa-results/coverage/`. The dependency lock pins the test runner and coverage provider to Vitest 3.2.6. The recorded execution used Node.js 24.22.3, npm 11.19.1, React 18.3.1, Testing Library React 16.3.0 and jsdom 26.1.0 on Linux x86-64.
 
 ## Paths and observed results
 
@@ -35,7 +35,8 @@ The last command executes the one-test confirmation used in the demonstration. T
 
 **Statement and branch evidence.** V8 reported 85 of 85 statements, 35 of 35 branches, 8 of 8 functions and 85 of 85 lines for `src/App.jsx` and `src/TaskManager.jsx` combined. These figures describe V8's instrumented counts for those two files. Browser mounting in `main.jsx`, styles, build configuration and platform behavior are outside the coverage denominator. Real Chromium execution is documented in [Black-box testing](black-box.md).
 
-- [Test implementation](../tests/TaskManager.test.jsx)
+- [Test implementation for the nine-case audit](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/blob/e7b71204994d2b066220b2fbe4202f4513de5f07/tests/TaskManager.test.jsx)
+- [Workspace version](../tests/TaskManager.test.jsx), which extends WB-06 to complete the second row, undo that change and complete the first
 - [Original run, 6 of 9 passed](evidence/white-box-baseline.txt)
 - [Corrected run with coverage, 9 of 9 passed](evidence/white-box-final.txt)
 - [Coverage table by source file](evidence/coverage/summary.txt)

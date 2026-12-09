@@ -1,6 +1,6 @@
 # AI-assisted testing record
 
-These three focused prompts were sent to an AI reviewer during this project. They record test-design decisions and verification by the executed suites. The resulting artifacts are available for both partners to inspect and extend in their own pull requests.
+The first three entries document AI-assisted test design for the original audit. The fourth records Nha’s use of AI to format and check her own contribution. Each entry identifies the decisions or observations that followed.
 
 ## 1 · Design input partitions and a row-specific oracle
 
@@ -24,7 +24,7 @@ These three focused prompts were sent to an AI reviewer during this project. The
 
 **Response and decision.** Hold the wall clock constant, add two distinguishable titles, toggle one, and check the other row. If both rows exist under that condition and only the intended one changes, the prediction is falsified. Accepted that criterion and the component-local counter. Used Playwright's fixed-time API for the browser and a Vitest clock stub for the component. Rejected a random ID and the added global-uniqueness requirement because the rows live only for the current component instance.
 
-**Verification.** BB-09 selected the second row. WB-06 selected the first. Both original tests exposed the unintended update and both passed after the correction. [D-01](defects.md#d-01--completing-one-task-also-completes-its-neighbor) · [White-box evidence](white-box.md)
+**Verification.** In the original audit, BB-09 selected the second row and [WB-06 at the audit milestone](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/blob/e7b71204994d2b066220b2fbe4202f4513de5f07/tests/TaskManager.test.jsx) selected the first. Both exposed the unintended update and passed after the correction. The [current WB-06](../tests/TaskManager.test.jsx) also checks the two rows in turn. [D-01](defects.md#d-01--completing-one-task-also-completes-its-neighbor) · [White-box evidence](white-box.md)
 
 ## 3 · Challenge the coverage claim and design a physical-input check
 
@@ -36,7 +36,7 @@ These three focused prompts were sent to an AI reviewer during this project. The
 
 **Response and decision.** Accepted the distinction between executed instrumented paths and real keyboard behavior. The browser test proves what happens when the event carries the tested signal. The order in which a real OS/browser emits composition end and Enter can differ. The original audit proposed a Japanese candidate-selection sequence with separate expected observations after candidate confirmation and after actual submission. It remains a possible future check. Rejected any claim of physical IME compatibility until someone records that run.
 
-**Verification.** The coverage report names exactly two files. BB-10 captures the intermediate draft and the subsequent row, and WB-09 separately checks key code 229. Physical input remains unverified. [Coverage scope](white-box.md) · [Current team proposal](contributions.md)
+**Verification.** The original audit coverage report names the two instrumented component files. BB-10 captures the intermediate draft and the subsequent row, and WB-09 separately checks key code 229. Physical input remains unverified. [Coverage scope](white-box.md) · [Partner contributions](contributions.md)
 
 ## 4 · Formatting, cleanup and requirements check (Nha Pham)
 

@@ -22,24 +22,21 @@ R6 uses 320 CSS pixels as the narrow vertical-layout reference. R7 uses the 4.5:
 
 ## Environment and tools
 
-Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright drives Chromium and Firefox for functional checks. The extended Chromium suite measures mobile layout and text contrast, including axe-core findings and sampled gradient backgrounds. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. The native input-method check is optional. The students can choose hands-on workflows that fit the devices they use.
+Use a clean checkout and install the locked JavaScript dependencies with `npm ci`. Run the Vite app on localhost. ESLint checks the source, Vitest and jsdom exercise component paths, V8 records coverage, and Playwright drives Chromium and Firefox for functional checks. The extended Chromium suite measures mobile layout and text contrast, including axe-core findings and sampled gradient backgrounds. The [white-box report](white-box.md) and [browser report](black-box.md) carry the executed commands and environments. Native input methods fall outside the simulated browser checks.
 
-## Execution order
+## Test approach
 
-1. Inspect the existing component line by line. Select reproducible behaviors before inspecting the results of the fix.
-2. Design title partitions, a lower-boundary set and state transitions. Run the same public-interface cases against the original and corrected app. Keep both reports.
-3. Exercise internal branches and zero, one and multiple loop iterations. Link each defect to the failing test or inspection and a confirmation test. Compare coverage against the actual source denominator.
-4. Apply small fixes, rerun the behavioral cases, the static check and the production build. Review actual rows and counters as well as pass totals.
-5. Compare the app with an independent ordered-row model after each seeded action. Reintroduce seven chosen faults in isolated copies to challenge the strength of the test assertions. Run the browser checks against production assets and run the component tests and mutations against source in continuous integration.
-6. Have each partner independently verify part of the work, contribute a pull request and sign off on the assessment. Both operate the demonstration.
+The audit followed task entry and completion through the original source, then compared the original and corrected builds using the same browser actions. Black-box cases covered input partitions, boundaries and state transitions. White-box cases exercised guard clauses, both branches of row selection and lists with zero, one and multiple entries.
+
+Each functional fix was checked against the original failing example. An independent model compared the ordered list after each seeded action. Seven selected source mutations tested whether existing assertions could detect regressions. CI builds and serves production assets for browser checks and runs the component tests and mutations against source.
 
 ## Risks and controls
 
 | Risk | Control and residual uncertainty |
 | --- | --- |
-| A timing-dependent defect rarely appears during a lecture | Hold only the wall-clock value constant during the collision case. Create two rows through normal UI actions. Report the special condition explicitly. |
+| Timing-dependent defects can be hard to reproduce | Hold only the wall-clock value constant during the collision case. Create two rows through normal UI actions. Report the special condition explicitly. |
 | The correct total can hide a change to the wrong row | Check each row's status and the total after the toggle. |
-| Synthetic input misses an OS-specific event sequence | Record the exact simulated check and arrange an independent physical-IME run. |
+| Synthetic input misses an OS-specific event sequence | The browser report identifies the simulated key events. The result applies to those events. |
 | A narrow coverage number could imply that every feature was exercised | Label coverage with its file scope. Use browser cases as separate evidence. |
 | Contributions become hard to verify | Each partner owns an independently authored result, commits under their account and links their PR and cross-review in the contribution record. |
 
@@ -49,7 +46,7 @@ Use a clean checkout and install the locked JavaScript dependencies with `npm ci
 
 **Technical exit.** At least six designed browser cases and four internal automated cases execute. The report identifies statements, branches and applicable loops. Every reported defect has a disposition and a repeatable confirmation. Lint and build results are recorded. Any known failure is named in the final assessment.
 
-**Team exit.** Each student reviews source, testing or documentation with a recorded outcome, contributes commits and a pull request, and takes a speaking and operating role. Before claiming completion, update the [contribution record](contributions.md) with dated evidence from both students.
+**Team evidence.** The [contribution record](contributions.md) links the original application, Nha’s Windows results, both partners’ pull requests and their reviews.
 
 **Deliverables.** The [project index](../README.md) links the static review, black-box design and run evidence, automated source-based cases and coverage, defects, AI prompt decisions, presentation and team contribution record.
 
@@ -65,4 +62,4 @@ The upgraded application adds editing, deletion and browser-local storage. This 
 | R11 · Persist | Titles, completion and order survive a reload on the same origin. Two same-origin tabs see saved changes. Ordinary concurrent edits to different rows are retained when Web Locks are available. |
 | R12 · Degrade safely | An unreadable or unsupported store remains untouched. The user can continue working in memory. Storage failure is reported in the interface. |
 
-Run the original regressions plus the [workspace browser scenarios](workspace-journeys.py), internal tests and lockfile production build. Check the [current evidence](workspace-release.md) before reporting results from this extension. Team exit requires personal observations and separate repository contributions from both students. Native input remains an unverified platform behavior.
+The [workspace assessment](workspace-release.md) reports the original regressions, the [additional browser journeys](workspace-journeys.py), the internal tests and the production build for this extension.

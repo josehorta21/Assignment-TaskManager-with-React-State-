@@ -9,7 +9,7 @@ export default mergeConfig(appConfig, defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
-      reportsDirectory: 'qa/evidence/upgrade-coverage',
+      reportsDirectory: '.qa-results/coverage',
       reporter: [
         'text-summary',
         ['text', { file: 'summary.txt' }],

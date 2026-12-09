@@ -39,7 +39,7 @@ The three states produced the same document width at each viewport. The JSON fil
 | Expected | Both task entry controls fit completely within the visible width. The page has no horizontal scroll. |
 | Actual | The document is 372 px wide, exceeding the viewport by 52 px. The input begins at x = −19.50 and Add Task ends at x = 339.52. At 375 px, the page still exceeds the viewport by 24 px. |
 | Severity | Medium. The primary task entry controls are partially clipped on a narrow phone. Users can still add tasks. |
-| Priority | P2. Correct the phone layout before students present or share the app for mobile use. |
+| Priority | P2. The primary entry controls were clipped at two tested phone widths. |
 | Cause and correction | The centered panel uses content-driven width with generous padding, and the input resists shrinking in its flex row. At widths up to 480 px the panel now uses a border-box width and smaller padding, and the entry controls wrap onto separate lines when their combined width exceeds the available space. Task cards place the title above the status/action row so long text can wrap. |
 | Confirmation | At 320 px the input begins at x = 32 and Add Task ends at x = 288. Document width equals viewport width at all six widths. |
 | Status | Fixed and verified in Chromium. Physical-device testing and other browser engines remain outside this run. |

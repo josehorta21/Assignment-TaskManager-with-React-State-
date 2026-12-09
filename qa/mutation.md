@@ -16,7 +16,7 @@ The reference build passed all nine component tests. The same suite detected **7
 
 ## Reproduce the experiment
 
-From the project root:
+The [audited revision](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/tree/e7b71204994d2b066220b2fbe4202f4513de5f07) reproduces the nine-case baseline above. The same command on the workspace branch exercises its expanded suite. From the project root:
 
 ```sh
 npm ci
@@ -25,6 +25,6 @@ node qa/mutation.mjs
 
 The [runner](mutation.mjs) copies the source, configuration and tests to a fresh temporary directory for each run. Each copy uses the installed dependencies. Before mutation, it requires a green reference run. Each mutation must match exactly one source location, and the test inventory must stay the same throughout. A mutant is killed when a test expectation fails, including a required element lookup. A timeout, collection error or unexpected runtime failure interrupts scoring. A mutant survives if all tests pass. The score is the number killed divided by the seven applied mutants.
 
-Pass a JSON output path to keep a new report separately, for example `node qa/mutation.mjs /tmp/ad361-mutations.json`. The runner exits with a failure status if a selected mutant survives.
+On the workspace branch the default output is `.qa-results/mutations.json`. A positional path overrides that destination, for example `node qa/mutation.mjs /tmp/ad361-mutations.json`. The runner exits with a failure status if a selected mutant survives.
 
 The [recorded output](evidence/mutation-results.json) contains the reference source digest, exact edits, failing test IDs, first line of each failure, runner versions and total. The score applies only to this hand-selected set of React behaviors. CSS layout, native input methods and faults outside this component require separate evidence.

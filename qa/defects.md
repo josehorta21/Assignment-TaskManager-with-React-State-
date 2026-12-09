@@ -9,8 +9,9 @@ D-01 and D-02 were observed on the original React application at commit `2fd99fe
 | D-03 | [#4 · Mobile layout](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/4)        | First QA snapshot          | [Reproduction, severity, priority and 18 confirmations](reflow.md)           |
 | D-04 | [#5 · Text contrast](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/issues/5)        | First QA snapshot          | [Reproduction, severity, priority and contrast measurements](contrast.md)    |
 | D-05 | Windows test setup failure with reported Node 26.13.0                                                         | Windows hands-on run (Nha) | [December 7 passing run](evidence/nha-d05-workaround-test.txt) and [coverage](evidence/nha-d05-workaround-coverage.txt) |
+| D-06 | [#8 · Concurrent Firefox submissions](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/8) | Expanded workspace at `4dc07fa` | [Passing WF-10 and PS-07 after the fix](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525) |
 
-D-01 to D-04 passed the documented tests on the QA branch. D-05 records a test-environment failure reported by Nha on a runtime outside the README's Node 22/24 guidance. Nha confirmed the workaround on December 7 and attached the Windows test and coverage transcripts. [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) tracks integration into main.
+D-01 to D-04 passed the documented tests on the QA branch. D-05 records a test-environment failure reported by Nha on a runtime outside the README's Node 22/24 guidance. Nha confirmed the workaround on December 7 and attached the Windows test and coverage transcripts. [PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1) records integration of the QA work into the main branch.
 
 ## D-01 · Completing one task also completes its neighbor
 
@@ -42,7 +43,7 @@ Run `python qa/black-box.py --case BB-09` against the app at its default local U
 | Environment      | Debian GNU/Linux 13 x86_64, Chromium 158.0.8127.0, Playwright 1.62.0. A synthetic browser keydown supplies the composition signal.                                                                |
 | Expected         | The composition Enter leaves the draft in the textbox and creates zero tasks. A later ordinary Enter adds exactly one task and clears the textbox.                                                |
 | Baseline actual  | The composition Enter immediately added “下書き” as a pending task, cleared the textbox and showed “0 of 1 task completed”. The later Enter operated on an empty input.                           |
-| Severity         | **Medium.** People using an input method can prematurely store an unfinished title. The app offers no title editing.                                                                              |
+| Severity         | **Medium.** People using an input method can prematurely store an unfinished title. The original app offered no title editing.                                                                              |
 | Priority         | **High.** Enter is a documented submission method, and this affects a normal multilingual input workflow.                                                                                         |
 | Root cause       | At line 39, the only condition for submitting is a key value of Enter.                                                                                                                            |
 | Correction       | Guard the Enter path using the native event's `isComposing` flag and the fallback IME processing code 229.                                                                                        |
@@ -65,11 +66,10 @@ Run `python qa/black-box.py --case BB-10` against the running app. See the two o
 | Expected | Reproduce the reference result of 39 passing tests and the recorded source coverage. The documented setup uses Node 22 or 24; this Windows run used a different major version. |
 | Actual | The screenshot shows four failed test files and 39 failed tests. The visible failure is in `beforeEach`, at `window.localStorage.clear()` in `tests/TaskManager.upgrade.test.jsx:6`: `TypeError: Cannot read properties of undefined (reading 'clear')`. |
 | Severity | **Medium.** Test setup failed in the reported environment. Nha's separate browser Delete and Undo workflow passed. |
-| Priority | **High for demo preparation.** Use the documented Node 22/24 setup and confirm `npm test -- -t WB-06` on the actual presentation computer. |
+| Priority | **High for test execution.** On the reported Windows configuration, all 39 tests failed before reaching their application assertions. |
 | Likely explanation | Node's built-in Web Storage globals can interact with Vitest's jsdom global-copying behavior. The symptom matches the upstream report linked below; this review did not independently isolate the cause on Nha's Windows installation. |
 | Existing runtime guidance | The [README](../README.md#start-the-application) already specifies Node 22 or 24, and [CI](../.github/workflows/ad361-qa.yml) explicitly selects Node 22. `package.json` does not declare an `engines` range. |
 | Confirmed workaround | Nha set `$env:NODE_OPTIONS="--no-experimental-webstorage"` in PowerShell. On December 7, her [test output](evidence/nha-d05-workaround-test.txt) showed 39/39 passing and her [coverage report](evidence/nha-d05-workaround-coverage.txt) showed 100% for all four metrics. |
-| Proposed follow-up | Consider declaring Node 22.x or 24.x in the package’s `engines` field to match the documented setup. |
 | Status | Workaround confirmed on Windows 11 Pro with Node v26.13.0 at commit `b23a15d`. The README recommends Node 22 or 24 for the standard setup. |
 
 **Scope of the explanation**
@@ -91,3 +91,14 @@ Screenshots of rerun evidence:
 
 - Coverage [nha-rerun-coverage](evidence/nha-rerun-coverage.png)
 - Test [nha-rerun-test](evidence/nha-rerun-test.png)
+
+
+## D-06 · Concurrent Firefox submissions could lose a task
+
+| Field | Record |
+| --- | --- |
+| Affected behavior | Two same-origin tabs can add separate tasks while sharing one saved list. Each task should keep its own ID and state after reloading. |
+| Observed failure | In Firefox, WF-10 expected two rows after queued submissions from two tabs and found one. [Failing CI job](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48010317518/job/147286372691) |
+| Impact and priority | **High.** A successfully submitted task could disappear when another tab wrote at the same time. |
+| Cause and correction | The next lock holder could read a Firefox storage snapshot before the preceding write became visible. Keeping the lock until a later event-loop task gives Firefox time to publish the write. [Fix and regression coverage](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/8) |
+| Confirmation | PS-07 covers a delayed storage write. WF-10 passes when both tabs retain both rows, each task keeps its independent status, and both rows and statuses survive a reload. The [consolidated CI run](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525) passed in Firefox and Chromium. |

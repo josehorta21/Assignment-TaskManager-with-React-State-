@@ -2,9 +2,15 @@
 
 **Team:** José Antonio Horta Herrera and Nha Pham
 
-The technical evidence supports demonstrating the [study workspace](../README.md#try-the-study-workspace) with the documented Node 22 or 24 setup. A student can rename a task, see it move between Pending and Completed, restore it after deletion, and recover the saved list after a reload. The [product revision](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/commit/1479fb427c54359ae268d7e981a90a90049397c2) extends José’s existing React application. The [original audit](quality-report.md) retains the separate before-and-after evidence for its four defects. The remaining personal Mac check and paired demonstration are tracked in the [contribution record](contributions.md).
+The [study workspace](../README.md#try-the-study-workspace) supports task editing, filtering, completion, recoverable deletion and browser-local persistence. The [first workspace release](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/commit/1479fb427c54359ae268d7e981a90a90049397c2) extended José’s original React application. The [original audit](quality-report.md) preserves the before-and-after evidence for the four original defects.
 
-## Results on the expanded application
+## Firefox concurrent-write verification
+
+In Firefox, two tabs adding tasks at the same time could lose one of the submissions. WF-10 detected the missing row. The fix in [PR #8](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/8) holds the write lock until the previous tab’s storage update is visible. The extended regression checks both titles and their independent states after a reload.
+
+The December 8 consolidated workflow at QA head `c115bb4` passed all 39 component tests. V8 measured 376/376 statements and lines, 174/174 branches and 35/35 functions across four production files. Chromium 151.0.7922.34 and Firefox 153.0 each passed all 10 original cases and all 12 workspace scenarios (45 checkpoints per browser). WF-05 passed all six Delete and Undo checkpoints, and WF-10 passed all three concurrent-write checkpoints. [Passing workflow](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525) · [Raw report bundle](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525/artifacts/16253753484)
+
+## First workspace release measurements
 
 | Check | Observed result | Evidence |
 | --- | --- | --- |
@@ -17,7 +23,7 @@ The technical evidence supports demonstrating the [study workspace](../README.md
 | Automated accessibility | Eight states at 320 and 1280 CSS px produced 16 axe scans. Across those scans the default enabled WCAG A/AA rules reported zero violations and zero incomplete results. | [Rule inventory and results](evidence/workspace-accessibility.json) · [Rendered contrast measurements](evidence/workspace-contrast.json) |
 | Source inspection and delivery | ESLint reported zero warnings and errors. Vite built the production site. The standalone HTML opened from disk with network access disabled, completed its edit/delete/restore journey, then reloaded with both tasks intact. | [Source review](static-review.md) · [Offline test](portable-demo.py) · [Standalone app](demo/task-manager-demo.html) |
 
-The [GitHub workflow](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/workflows/ad361-qa.yml) runs the same verification on pull requests and attaches the full raw reports, including instruments, build output and the generated standalone HTML. Local reproduction commands are in the [README](../README.md#run-the-full-check).
+The checked-in measurements above describe the first workspace release. The [GitHub workflow](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/workflows/ad361-qa.yml) runs the same verification on pull requests and attaches the full raw reports, including instruments, build output and the generated standalone HTML. Local reproduction commands are in the [README](../README.md#run-the-full-check).
 
 ## December 6 partner verification and review
 
@@ -31,7 +37,7 @@ Nha's [PR #6](https://github.com/josehorta21/Assignment-TaskManager-with-React-S
 
 The [review evidence](evidence/pr6-wf05-review.json) records exact revisions, runtime versions, expected and observed values, and the CI artifact identity. Together, these results support the Delete and Undo workflow, including restoring the middle row after a later addition and preserving the restored state on reload.
 
-[D-05](defects.md) remains a test-environment compatibility finding. The attached Windows screenshot supports the failure in test setup at `window.localStorage.clear()`. Successful workaround output was absent from the original PR #6 review and was subsequently supplied in PR #7, as recorded below. Use the documented Node 22 or 24 environment for the demo; the Windows workaround confirmation does not establish support for every newer Node version.
+[D-05](defects.md) remains a test-environment compatibility finding. The attached Windows screenshot supports the failure in test setup at `window.localStorage.clear()`. Successful workaround output was absent from the original PR #6 review and was subsequently supplied in PR #7, as recorded below. The standard project runtime is Node 22 or 24. The workaround was verified on the reported Windows configuration.
 
 ## December 7 follow-up evidence and peer review
 
@@ -39,13 +45,13 @@ In [PR #7](https://github.com/josehorta21/Assignment-TaskManager-with-React-Stat
 
 Nha also submitted an [official approval of PR #1](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/1#pullrequestreview-6235373603), reporting lint, the full test suite, coverage, WB-06, the ID-fix inspection and a review of the project documents. The [contribution record](contributions.md) links her follow-up commit and José's posted PR #6 review comment. The original December 6 observations remain unchanged; the new browser and commit identifiers describe the December 7 rerun.
 
-## Show an edge case live
+## Stale editor across tabs
 
-Open two tabs at the same local app address. In tab A, add **Review slides** and start editing its title. In tab B, delete that same task and add **Submit slides**. Return to tab A. The stale editor should close and **Submit slides** should retain its own title. This checks a failure a summary counter alone could miss. See WF-11 in the browser reports for the observed sequence.
+In WF-11, one tab was editing a title when a second tab deleted that task and added a replacement. The first tab closed the stale editor and the replacement retained its own title. The [Chromium](evidence/workspace-chromium.json) and [Firefox](evidence/workspace-firefox.json) reports include the expected and observed states.
 
 ## Boundaries of the result
 
 - Storage belongs to a browser profile and origin. Same-origin tabs synchronize through storage events. Web Locks serialize simultaneous writes where supported. Without Web Locks, simultaneous changes in different tabs have best-effort ordering. Two edits to the same title use the last saved title.
 - If storage is unreadable, blocked or full, the app warns that changes last only in the current tab. It preserves unreadable data. Undo deletion retains the most recent removal in that tab until it is used, replaced or the page reloads.
 - Linux Chromium and Firefox covered the functional journeys. Nha added a manual Windows/Brave observation for Delete and Undo. Chromium viewport emulation covered mobile widths. Physical phones, Safari, screen readers and native input-method behavior still need independent observations.
-- Nha's original contribution, dated rerun, successful workaround output and approval of PR #1 are recorded. José's personal Mac observation and both students' presentation participation remain pending in the [contribution record](contributions.md). Passing technical checks and peer approval do not establish completion of those remaining activities.
+- The [contribution record](contributions.md) identifies the platform, author and evidence for each manual observation and review.
