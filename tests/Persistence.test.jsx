@@ -97,6 +97,12 @@ describe('task persistence and identity', () => {
     let queue = Promise.resolve();
     const request = vi.fn((_key, callback) => (queue = queue.then(callback)));
     vi.spyOn(window, 'navigator', 'get').mockReturnValue({ locks: { request } });
+    // Model separate tabs: publish the writer's localStorage snapshot after this
+    // task's promise reactions, when Firefox can make it visible to the next reader.
+    const setItem = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (key, value) {
+      process.nextTick(() => setItem.call(this, key, value));
+    });
     const first = renderHook(usePersistentTasks);
     const second = renderHook(usePersistentTasks);
     const onApplied = vi.fn();
