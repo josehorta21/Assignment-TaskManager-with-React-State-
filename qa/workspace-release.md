@@ -8,7 +8,9 @@ The [study workspace](../README.md#try-the-study-workspace) supports task editin
 
 In Firefox, two tabs adding tasks at the same time could lose one of the submissions. WF-10 detected the missing row. The fix in [PR #8](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/pull/8) holds the write lock until the previous tab’s storage update is visible. The extended regression checks both titles and their independent states after a reload.
 
-The December 8 consolidated workflow at QA head `c115bb4` passed all 39 component tests. V8 measured 376/376 statements and lines, 174/174 branches and 35/35 functions across four production files. Chromium 151.0.7922.34 and Firefox 153.0 each passed all 10 original cases and all 12 workspace scenarios (45 checkpoints per browser). WF-05 passed all six Delete and Undo checkpoints, and WF-10 passed all three concurrent-write checkpoints. [Passing workflow](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525) · [Raw report bundle](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525/artifacts/16253753484)
+The December 8 consolidated workflow at QA head `c115bb4` passed all 39 component tests. V8 measured 376/376 statements and lines, 174/174 branches and 35/35 functions across four production files. Chromium 151.0.7922.34 and Firefox 153.0 each passed all 10 original cases and all 12 workspace scenarios (45 checkpoints per browser). WF-05 passed all six Delete and Undo checkpoints, and WF-10 passed all three concurrent-write checkpoints. [Passing workflow](https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/48241114525)
+
+The final independent automated rerun at QA head `2ffa389` repeated all 45 checkpoints in each browser. The checked-in reports include each expected and observed value, the tested revision and the browser version. [Chromium](evidence/final-verification/workspace-chromium.json) · [Firefox](evidence/final-verification/workspace-firefox.json) · [V8 coverage by file](evidence/final-verification/coverage.txt)
 
 ## First workspace release measurements
 

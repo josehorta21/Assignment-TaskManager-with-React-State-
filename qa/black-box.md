@@ -116,7 +116,7 @@ The expanded application adds twelve scenarios, each executed against a producti
 
 Against a running production build, execute `python qa/workspace-journeys.py --browser chromium` or `python qa/workspace-journeys.py --browser firefox`. Add `--case WF-05` to run the recoverable-deletion case alone. WF-03 uses synthetic browser composition events. WF-09 seeds an unreadable storage entry and WF-10 controls lock timing to make the recovery and concurrency conditions reproducible.
 
-[Archived Chromium observations](evidence/workspace-chromium.json) · [Archived Firefox observations](evidence/workspace-firefox.json) · [Current release assessment](workspace-release.md)
+[Final Chromium observations](evidence/final-verification/workspace-chromium.json) · [Final Firefox observations](evidence/final-verification/workspace-firefox.json) · [Release assessment and earlier runs](workspace-release.md)
 
 ## Hands-on check: Delete and Undo (Nha Pham)
 
