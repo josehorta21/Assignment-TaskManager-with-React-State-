@@ -1,0 +1,1613 @@
+{
+  "build": "production dist sha256 e0b064a4ae5cdad519bd14dacf6693e6dd60acfae86e7b4c4036fed045e31b2e",
+  "executed_utc": "2026-12-05T02:26:54.218173+00:00",
+  "browser": "Chromium 158.0.8127.0",
+  "python": "3.12.16",
+  "playwright": "1.62.0",
+  "passed": 18,
+  "executed": 18,
+  "cases": [
+    {
+      "id": "RF-320-empty",
+      "width": 320,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 320,
+        "document_width": 320,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 287,
+            "width": 254
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 0",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 0",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-320-ordinary",
+      "width": 320,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 320,
+        "document_width": 320,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 287,
+            "width": 254
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Read the test plan",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-320-long",
+      "width": 320,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 320,
+        "document_width": 320,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 287,
+            "width": 254
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 16,
+            "right": 304,
+            "width": 288
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-375-empty",
+      "width": 375,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 375,
+        "document_width": 375,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 342,
+            "width": 309
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 0",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 0",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-375-ordinary",
+      "width": 375,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 375,
+        "document_width": 375,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 342,
+            "width": 309
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Read the test plan",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-375-long",
+      "width": 375,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 375,
+        "document_width": 375,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 342,
+            "width": 309
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 16,
+            "right": 359,
+            "width": 343
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-480-empty",
+      "width": 480,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 480,
+        "document_width": 480,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 447,
+            "width": 414
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 0",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 0",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-480-ordinary",
+      "width": 480,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 480,
+        "document_width": 480,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 447,
+            "width": 414
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Read the test plan",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-480-long",
+      "width": 480,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 480,
+        "document_width": 480,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "Title input",
+            "left": 33,
+            "right": 447,
+            "width": 414
+          },
+          {
+            "item": "Add Task",
+            "left": 33,
+            "right": 168.98,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 16,
+            "right": 60.19,
+            "width": 44.19
+          },
+          {
+            "item": "Pending 1",
+            "left": 61.78,
+            "right": 141.34,
+            "width": 79.56
+          },
+          {
+            "item": "Completed 1",
+            "left": 142.94,
+            "right": 238.72,
+            "width": 95.78
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "✅ Completed",
+            "left": 16,
+            "right": 102.11,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 114.11,
+            "right": 168.98,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 174.09,
+            "right": 220.02,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 225.13,
+            "right": 286,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 16,
+            "right": 464,
+            "width": 448
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 16,
+            "right": 86.38,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 98.38,
+            "right": 180.14,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 185.25,
+            "right": 231.17,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 236.28,
+            "right": 297.16,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-481-empty",
+      "width": 481,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 481,
+        "document_width": 481,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 28.86,
+            "right": 452.14,
+            "width": 423.28
+          },
+          {
+            "item": "Title input",
+            "left": 49.86,
+            "right": 283.14,
+            "width": 233.28
+          },
+          {
+            "item": "Add Task",
+            "left": 295.14,
+            "right": 431.13,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 28.86,
+            "right": 82.63,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 0",
+            "left": 87.09,
+            "right": 179.23,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 0",
+            "left": 183.7,
+            "right": 293.44,
+            "width": 109.73
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-481-ordinary",
+      "width": 481,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 481,
+        "document_width": 481,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 28.86,
+            "right": 452.14,
+            "width": 423.28
+          },
+          {
+            "item": "Title input",
+            "left": 49.86,
+            "right": 283.14,
+            "width": 233.28
+          },
+          {
+            "item": "Add Task",
+            "left": 295.14,
+            "right": 431.13,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 28.86,
+            "right": 82.63,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 87.09,
+            "right": 179.23,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 183.7,
+            "right": 293.44,
+            "width": 109.73
+          },
+          {
+            "item": "Read the test plan",
+            "left": 28.86,
+            "right": 452.13,
+            "width": 423.27
+          },
+          {
+            "item": "✅ Completed",
+            "left": 28.86,
+            "right": 114.97,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 280.23,
+            "right": 335.11,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 340.22,
+            "right": 386.14,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 391.25,
+            "right": 452.13,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 28.86,
+            "right": 452.13,
+            "width": 423.27
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 28.86,
+            "right": 99.23,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 253.34,
+            "right": 335.11,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 340.22,
+            "right": 386.14,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 391.25,
+            "right": 452.13,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-481-long",
+      "width": 481,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 481,
+        "document_width": 481,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 28.86,
+            "right": 452.14,
+            "width": 423.28
+          },
+          {
+            "item": "Title input",
+            "left": 49.86,
+            "right": 283.14,
+            "width": 233.28
+          },
+          {
+            "item": "Add Task",
+            "left": 295.14,
+            "right": 431.13,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 28.86,
+            "right": 82.63,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 87.09,
+            "right": 179.23,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 183.7,
+            "right": 293.44,
+            "width": 109.73
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 28.86,
+            "right": 452.13,
+            "width": 423.27
+          },
+          {
+            "item": "✅ Completed",
+            "left": 28.86,
+            "right": 114.97,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 280.23,
+            "right": 335.11,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 340.22,
+            "right": 386.14,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 391.25,
+            "right": 452.13,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 28.86,
+            "right": 452.13,
+            "width": 423.27
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 28.86,
+            "right": 99.23,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 253.34,
+            "right": 335.11,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 340.22,
+            "right": 386.14,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 391.25,
+            "right": 452.13,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-768-empty",
+      "width": 768,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 768,
+        "document_width": 768,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 46.08,
+            "right": 337.92,
+            "width": 291.84
+          },
+          {
+            "item": "Title input",
+            "left": 67.08,
+            "right": 297.08,
+            "width": 230
+          },
+          {
+            "item": "Add Task",
+            "left": 67.08,
+            "right": 203.06,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 348.8,
+            "right": 402.56,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 0",
+            "left": 407.03,
+            "right": 499.17,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 0",
+            "left": 503.64,
+            "right": 613.38,
+            "width": 109.73
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-768-ordinary",
+      "width": 768,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 768,
+        "document_width": 768,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 46.08,
+            "right": 337.92,
+            "width": 291.84
+          },
+          {
+            "item": "Title input",
+            "left": 67.08,
+            "right": 297.08,
+            "width": 230
+          },
+          {
+            "item": "Add Task",
+            "left": 67.08,
+            "right": 203.06,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 348.8,
+            "right": 402.56,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 407.03,
+            "right": 499.17,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 503.64,
+            "right": 613.38,
+            "width": 109.73
+          },
+          {
+            "item": "Read the test plan",
+            "left": 348.8,
+            "right": 721.91,
+            "width": 373.11
+          },
+          {
+            "item": "✅ Completed",
+            "left": 348.8,
+            "right": 434.91,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 448.5,
+            "right": 503.38,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 508.48,
+            "right": 554.41,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 559.52,
+            "right": 620.39,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 348.8,
+            "right": 721.91,
+            "width": 373.11
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 348.8,
+            "right": 419.17,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 432.77,
+            "right": 514.53,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 519.64,
+            "right": 565.56,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 570.67,
+            "right": 631.55,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-768-long",
+      "width": 768,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 768,
+        "document_width": 768,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 46.08,
+            "right": 337.92,
+            "width": 291.84
+          },
+          {
+            "item": "Title input",
+            "left": 67.08,
+            "right": 297.08,
+            "width": 230
+          },
+          {
+            "item": "Add Task",
+            "left": 67.08,
+            "right": 203.06,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 348.8,
+            "right": 402.56,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 407.03,
+            "right": 499.17,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 503.64,
+            "right": 613.38,
+            "width": 109.73
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 348.8,
+            "right": 721.91,
+            "width": 373.11
+          },
+          {
+            "item": "✅ Completed",
+            "left": 348.8,
+            "right": 434.91,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 448.5,
+            "right": 503.38,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 508.48,
+            "right": 554.41,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 559.52,
+            "right": 620.39,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 348.8,
+            "right": 721.91,
+            "width": 373.11
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 348.8,
+            "right": 419.17,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 432.77,
+            "right": 514.53,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 519.64,
+            "right": 565.56,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 570.67,
+            "right": 631.55,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-1280-empty",
+      "width": 1280,
+      "scenario": "empty",
+      "status": "PASS",
+      "observed": {
+        "viewport": 1280,
+        "document_width": 1280,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 76.8,
+            "right": 819.2,
+            "width": 742.41
+          },
+          {
+            "item": "Title input",
+            "left": 103.39,
+            "right": 395.33,
+            "width": 291.94
+          },
+          {
+            "item": "Add Task",
+            "left": 103.39,
+            "right": 239.38,
+            "width": 135.98
+          },
+          {
+            "item": "All 0",
+            "left": 473.11,
+            "right": 526.88,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 0",
+            "left": 531.34,
+            "right": 623.48,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 0",
+            "left": 627.95,
+            "right": 737.69,
+            "width": 109.73
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-1280-ordinary",
+      "width": 1280,
+      "scenario": "ordinary",
+      "status": "PASS",
+      "observed": {
+        "viewport": 1280,
+        "document_width": 1280,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 76.8,
+            "right": 819.2,
+            "width": 742.41
+          },
+          {
+            "item": "Title input",
+            "left": 103.39,
+            "right": 395.33,
+            "width": 291.94
+          },
+          {
+            "item": "Add Task",
+            "left": 103.39,
+            "right": 239.38,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 473.11,
+            "right": 526.88,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 531.34,
+            "right": 623.48,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 627.95,
+            "right": 737.69,
+            "width": 109.73
+          },
+          {
+            "item": "Read the test plan",
+            "left": 473.11,
+            "right": 911.59,
+            "width": 438.48
+          },
+          {
+            "item": "✅ Completed",
+            "left": 931.59,
+            "right": 1017.7,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 1031.3,
+            "right": 1086.17,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 1091.28,
+            "right": 1137.2,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 1142.31,
+            "right": 1203.19,
+            "width": 60.88
+          },
+          {
+            "item": "Review results",
+            "left": 473.11,
+            "right": 900.44,
+            "width": 427.33
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 920.44,
+            "right": 990.81,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 1004.41,
+            "right": 1086.17,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 1091.28,
+            "right": 1137.2,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 1142.31,
+            "right": 1203.19,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "RF-1280-long",
+      "width": 1280,
+      "scenario": "long",
+      "status": "PASS",
+      "observed": {
+        "viewport": 1280,
+        "document_width": 1280,
+        "bounds": [
+          {
+            "item": "Task Manager",
+            "left": 76.8,
+            "right": 819.2,
+            "width": 742.41
+          },
+          {
+            "item": "Title input",
+            "left": 103.39,
+            "right": 395.33,
+            "width": 291.94
+          },
+          {
+            "item": "Add Task",
+            "left": 103.39,
+            "right": 239.38,
+            "width": 135.98
+          },
+          {
+            "item": "All 2",
+            "left": 473.11,
+            "right": 526.88,
+            "width": 53.77
+          },
+          {
+            "item": "Pending 1",
+            "left": 531.34,
+            "right": 623.48,
+            "width": 92.14
+          },
+          {
+            "item": "Completed 1",
+            "left": 627.95,
+            "right": 737.69,
+            "width": 109.73
+          },
+          {
+            "item": "Coordinate the release checklist for the end-of-quarter demonstration",
+            "left": 473.11,
+            "right": 911.59,
+            "width": 438.48
+          },
+          {
+            "item": "✅ Completed",
+            "left": 931.59,
+            "right": 1017.7,
+            "width": 86.11
+          },
+          {
+            "item": "Undo",
+            "left": 1031.3,
+            "right": 1086.17,
+            "width": 54.88
+          },
+          {
+            "item": "Edit",
+            "left": 1091.28,
+            "right": 1137.2,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 1142.31,
+            "right": 1203.19,
+            "width": 60.88
+          },
+          {
+            "item": "AD361_Confirmation_Evidence_2026_Regression_Review_Complete",
+            "left": 473.11,
+            "right": 900.44,
+            "width": 427.33
+          },
+          {
+            "item": "🕐 Pending",
+            "left": 920.44,
+            "right": 990.81,
+            "width": 70.38
+          },
+          {
+            "item": "Complete",
+            "left": 1004.41,
+            "right": 1086.17,
+            "width": 81.77
+          },
+          {
+            "item": "Edit",
+            "left": 1091.28,
+            "right": 1137.2,
+            "width": 45.92
+          },
+          {
+            "item": "Delete",
+            "left": 1142.31,
+            "right": 1203.19,
+            "width": 60.88
+          }
+        ]
+      },
+      "failures": []
+    }
+  ]
+}

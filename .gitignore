@@ -7,3 +7,6 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 *.log
+.venv/
+__pycache__/
+/.qa-results/

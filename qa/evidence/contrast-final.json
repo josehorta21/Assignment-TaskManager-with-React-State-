@@ -1,0 +1,725 @@
+{
+  "build": "corrected candidate",
+  "executedUTC": "2026-12-05T01:53:36.613558+00:00",
+  "platform": "Linux x86_64",
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 1,
+  "axeCore": "4.10.3",
+  "rule": "color-contrast",
+  "states": {
+    "empty": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "target": [
+              "input"
+            ],
+            "html": "<input type=\"text\" class=\"tm-input\" placeholder=\"Enter a new task...\" value=\"\">",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          }
+        ],
+        "incomplete": [
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">📝 Task Manager</h1>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "24.0pt (32px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "button"
+            ],
+            "html": "<button class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-empty\">No tasks yet. Add one above!</p>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          }
+        ],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-empty",
+          "text": "No tasks yet. Add one above!",
+          "foregroundRGB": [
+            85,
+            95,
+            104
+          ],
+          "worstBackgroundRGB": [
+            236,
+            239,
+            250
+          ],
+          "minimum": 5.676,
+          "maximum": 5.767,
+          "sampledPixels": 1086,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            92,
+            87,
+            179
+          ],
+          "minimum": 6.053,
+          "maximum": 6.346,
+          "sampledPixels": 401,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ]
+    },
+    "pending": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "target": [
+              "input"
+            ],
+            "html": "<input type=\"text\" class=\"tm-input\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">🕐 Pending</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "9.6pt (12.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button class=\"tm-toggle-button \">Complete</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#167343",
+              "contrastRatio": 5.88,
+              "fontSize": "10.2pt (13.6px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 5.88"
+          }
+        ],
+        "incomplete": [
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">📝 Task Manager</h1>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "24.0pt (32px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">0 of 1 task completed</p>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          }
+        ],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-summary",
+          "text": "0 of 1 task completed",
+          "foregroundRGB": [
+            85,
+            95,
+            104
+          ],
+          "worstBackgroundRGB": [
+            236,
+            239,
+            251
+          ],
+          "minimum": 5.68,
+          "maximum": 5.778,
+          "sampledPixels": 634,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            93,
+            87,
+            178
+          ],
+          "minimum": 6.049,
+          "maximum": 6.346,
+          "sampledPixels": 401,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ],
+      "toggleHoverAxe": {
+        "violations": [],
+        "passes": [
+          {
+            "target": [
+              "input"
+            ],
+            "html": "<input type=\"text\" class=\"tm-input\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">🕐 Pending</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "9.6pt (12.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button class=\"tm-toggle-button \">Complete</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#125f38",
+              "contrastRatio": 7.72,
+              "fontSize": "10.2pt (13.6px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 7.72"
+          }
+        ],
+        "incomplete": [
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">📝 Task Manager</h1>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "24.0pt (32px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">0 of 1 task completed</p>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          }
+        ],
+        "inapplicable": []
+      }
+    },
+    "completed": {
+      "axe": {
+        "violations": [],
+        "passes": [
+          {
+            "target": [
+              "input"
+            ],
+            "html": "<input type=\"text\" class=\"tm-input\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">✅ Completed</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "9.6pt (12.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button class=\"tm-toggle-button tm-toggle-button--undo\">Undo</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#ab3025",
+              "contrastRatio": 6.6,
+              "fontSize": "10.2pt (13.6px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.6"
+          }
+        ],
+        "incomplete": [
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">📝 Task Manager</h1>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "24.0pt (32px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">1 of 1 task completed</p>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          }
+        ],
+        "inapplicable": []
+      },
+      "gradientTextSamples": [
+        {
+          "selector": ".tm-summary",
+          "text": "1 of 1 task completed",
+          "foregroundRGB": [
+            85,
+            95,
+            104
+          ],
+          "worstBackgroundRGB": [
+            236,
+            239,
+            251
+          ],
+          "minimum": 5.68,
+          "maximum": 5.778,
+          "sampledPixels": 618,
+          "belowThreshold": 0,
+          "result": "PASS"
+        },
+        {
+          "selector": ".tm-add-button",
+          "text": "Add Task",
+          "foregroundRGB": [
+            255,
+            255,
+            255
+          ],
+          "worstBackgroundRGB": [
+            93,
+            87,
+            178
+          ],
+          "minimum": 6.049,
+          "maximum": 6.346,
+          "sampledPixels": 401,
+          "belowThreshold": 0,
+          "result": "PASS"
+        }
+      ],
+      "toggleHoverAxe": {
+        "violations": [],
+        "passes": [
+          {
+            "target": [
+              "input"
+            ],
+            "html": "<input type=\"text\" class=\"tm-input\" placeholder=\"Enter a new task...\" value=\"\" style=\"\">",
+            "data": {
+              "fgColor": "#2c3e50",
+              "bgColor": "#ffffff",
+              "contrastRatio": 10.98,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 10.98"
+          },
+          {
+            "target": [
+              ".tm-item-title"
+            ],
+            "html": "<span class=\"tm-item-title\">Read testing notes</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-status"
+            ],
+            "html": "<span class=\"tm-status\">✅ Completed</span>",
+            "data": {
+              "fgColor": "#555f68",
+              "bgColor": "#ffffff",
+              "contrastRatio": 6.51,
+              "fontSize": "9.6pt (12.8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 6.51"
+          },
+          {
+            "target": [
+              ".tm-toggle-button"
+            ],
+            "html": "<button class=\"tm-toggle-button tm-toggle-button--undo\">Undo</button>",
+            "data": {
+              "fgColor": "#ffffff",
+              "bgColor": "#c0392b",
+              "contrastRatio": 5.43,
+              "fontSize": "10.2pt (13.6px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element has sufficient color contrast of 5.43"
+          }
+        ],
+        "incomplete": [
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 class=\"tm-title\">📝 Task Manager</h1>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "24.0pt (32px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "3:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p class=\"tm-summary\">1 of 1 task completed</p>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "10.8pt (14.4px)",
+              "fontWeight": "normal",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          },
+          {
+            "target": [
+              ".tm-add-button"
+            ],
+            "html": "<button class=\"tm-add-button\">Add Task</button>",
+            "data": {
+              "fgColor": null,
+              "bgColor": null,
+              "contrastRatio": 0,
+              "fontSize": "11.4pt (15.2px)",
+              "fontWeight": "bold",
+              "messageKey": "bgGradient",
+              "expectedContrastRatio": "4.5:1",
+              "shadowColor": null
+            },
+            "message": "Element's background color could not be determined due to a background gradient"
+          }
+        ],
+        "inapplicable": []
+      }
+    }
+  }
+}

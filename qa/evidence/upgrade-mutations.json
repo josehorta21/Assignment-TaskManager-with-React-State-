@@ -1,0 +1,153 @@
+{
+  "target": "src/TaskManager.jsx",
+  "suite": "tests/TaskManager.test.jsx",
+  "sourceSha256": "202ebf0c29239137996ba9c649ae87a35674a2a81e235b51c0a54c8b9b2ec55f",
+  "node": "v24.22.3",
+  "vitest": "3.2.6",
+  "reference": {
+    "status": "passed",
+    "testIds": [
+      "WB-01",
+      "WB-02",
+      "WB-03",
+      "WB-04",
+      "WB-05",
+      "WB-06",
+      "WB-07",
+      "WB-08",
+      "WB-09"
+    ]
+  },
+  "applied": 7,
+  "killed": 7,
+  "survived": 0,
+  "scorePercent": 100,
+  "mutants": [
+    {
+      "id": "M01",
+      "change": "Accept whitespace-only titles",
+      "before": "if (!trimmedTitle) return;",
+      "after": "if (!title) return;",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-02",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected [ <li class=\"tm-item\">…(2)</li> ] to have a length of +0 but got 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "change": "Store the untrimmed title",
+      "before": "title: trimmedTitle,",
+      "after": "title,",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-03",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected '  Read notes   ' to be 'Read notes' // Object.is equality"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "change": "Retain the draft after adding a task",
+      "before": "setInputValue('');",
+      "after": "setInputValue(title);",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-03",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected '  Read notes   ' to be '' // Object.is equality"
+          ]
+        },
+        {
+          "id": "WB-07",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected '東京' to be '' // Object.is equality"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "change": "Derive row identity from the system clock",
+      "before": "id: allocateId(),",
+      "after": "id: Date.now(),",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-06",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected null to be truthy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "change": "Toggle every row",
+      "before": "task.id === id ? { ...task, completed: desiredCompleted } : task",
+      "after": "({ ...task, completed: desiredCompleted })",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-05",
+          "status": "failed",
+          "failures": [
+            "TestingLibraryElementError: Unable to find an element with the text: /Pending/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible."
+          ]
+        },
+        {
+          "id": "WB-06",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected null to be truthy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "change": "Submit during active text composition",
+      "before": "isComposing || keyCode === 229",
+      "after": "keyCode === 229",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-07",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected [ <li class=\"tm-item\">…(2)</li> ] to have a length of +0 but got 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "change": "Ignore processing key code 229",
+      "before": "isComposing || keyCode === 229",
+      "after": "isComposing",
+      "status": "killed",
+      "failedAssertions": [
+        {
+          "id": "WB-09",
+          "status": "failed",
+          "failures": [
+            "AssertionError: expected [ <li class=\"tm-item\">…(2)</li> ] to have a length of +0 but got 1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "review_date": "2026-12-06",
+  "repository": "josehorta21/Assignment-TaskManager-with-React-State-",
+  "pull_request": 6,
+  "reviewed_head": "802f9d0248ea1f06dc547da6d9dd6077a772cd42",
+  "qa_base": "5254579a1435bbf7d55072299331add1425cdfd5",
+  "main_base": "2fd99fe9c6d09f6c7e5fb36756bca241d5368754",
+  "qa_comparison": {
+    "ahead": 4,
+    "behind": 0,
+    "files_changed": 5,
+    "production_code_changed": false
+  },
+  "main_comparison": {
+    "ahead": 17,
+    "behind": 0,
+    "files_changed": 84
+  },
+  "ci": {
+    "url": "https://github.com/josehorta21/Assignment-TaskManager-with-React-State-/actions/runs/47648273744",
+    "run_id": 47648273744,
+    "job_id": 146078188281,
+    "artifact_id": 15986674793,
+    "artifact_sha256": "2c3c95670cbff5d84cde7bf88df21119105714fa79bf5b285c3de6670f0ce0b1",
+    "conclusion": "success",
+    "tested_merge_sha": "7331ea3221c4652345e2b1d2871806c21558286e",
+    "platform": "Ubuntu Linux",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "component_tests": {
+      "passed": 39,
+      "total": 39,
+      "test_files": 4
+    },
+    "coverage": {
+      "statements": {
+        "covered": 366,
+        "total": 366
+      },
+      "branches": {
+        "covered": 172,
+        "total": 172
+      },
+      "functions_percent": 100,
+      "lines_percent": 100,
+      "files": [
+        "src/App.jsx",
+        "src/TaskManager.jsx",
+        "src/main.jsx",
+        "src/usePersistentTasks.js"
+      ]
+    },
+    "browser_results": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "playwright": "1.62.0",
+        "original_cases": {
+          "passed": 10,
+          "executed": 10
+        },
+        "workspace_cases": {
+          "passed": 12,
+          "executed": 12
+        },
+        "WF05": {
+          "id": "WF-05",
+          "test": "Undo deletion after another addition and reload",
+          "checkpoints": [
+            {
+              "checkpoint": "Only the chosen row disappears",
+              "expected": [
+                "Alpha",
+                "Charlie"
+              ],
+              "actual": [
+                "Alpha",
+                "Charlie"
+              ]
+            },
+            {
+              "checkpoint": "Keyboard focus moves to Undo deletion",
+              "expected": true,
+              "actual": true
+            },
+            {
+              "checkpoint": "Undo restores original position despite later addition",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            },
+            {
+              "checkpoint": "Restored completion and global counts",
+              "expected": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ],
+              "actual": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ]
+            },
+            {
+              "checkpoint": "One-shot undo returns focus to current filter",
+              "expected": [
+                0,
+                true
+              ],
+              "actual": [
+                0,
+                true
+              ]
+            },
+            {
+              "checkpoint": "Restoration persists",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "playwright": "1.62.0",
+        "original_cases": {
+          "passed": 10,
+          "executed": 10
+        },
+        "workspace_cases": {
+          "passed": 12,
+          "executed": 12
+        },
+        "WF05": {
+          "id": "WF-05",
+          "test": "Undo deletion after another addition and reload",
+          "checkpoints": [
+            {
+              "checkpoint": "Only the chosen row disappears",
+              "expected": [
+                "Alpha",
+                "Charlie"
+              ],
+              "actual": [
+                "Alpha",
+                "Charlie"
+              ]
+            },
+            {
+              "checkpoint": "Keyboard focus moves to Undo deletion",
+              "expected": true,
+              "actual": true
+            },
+            {
+              "checkpoint": "Undo restores original position despite later addition",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            },
+            {
+              "checkpoint": "Restored completion and global counts",
+              "expected": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ],
+              "actual": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ]
+            },
+            {
+              "checkpoint": "One-shot undo returns focus to current filter",
+              "expected": [
+                0,
+                true
+              ],
+              "actual": [
+                0,
+                true
+              ]
+            },
+            {
+              "checkpoint": "Restoration persists",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            }
+          ],
+          "status": "PASS"
+        }
+      }
+    ],
+    "scope": "Historical successful CI run on the synthetic merge of reviewed head 802f9d0 into then-main 2fd99fe; not a claim about later retargeted or updated revisions.",
+    "merge_base_sha": "2fd99fe9c6d09f6c7e5fb36756bca241d5368754"
+  },
+  "focused_review_replay": {
+    "method": "Automated browser verification of a production build at the reviewed head; existing dependencies reused from the original checkout with unchanged package files and lockfile.",
+    "existing_WF05": {
+      "build": "PR #6 head 802f9d0248ea1f06dc547da6d9dd6077a772cd42",
+      "executed_utc": "2026-12-06T20:15:11.309704+00:00",
+      "engine": "chromium",
+      "browser_version": "133.0.6943.0",
+      "playwright": "1.62.0",
+      "platform": "Linux",
+      "executed": 1,
+      "passed": 1,
+      "cases": [
+        {
+          "id": "WF-05",
+          "test": "Undo deletion after another addition and reload",
+          "checkpoints": [
+            {
+              "checkpoint": "Only the chosen row disappears",
+              "expected": [
+                "Alpha",
+                "Charlie"
+              ],
+              "actual": [
+                "Alpha",
+                "Charlie"
+              ]
+            },
+            {
+              "checkpoint": "Keyboard focus moves to Undo deletion",
+              "expected": true,
+              "actual": true
+            },
+            {
+              "checkpoint": "Undo restores original position despite later addition",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            },
+            {
+              "checkpoint": "Restored completion and global counts",
+              "expected": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ],
+              "actual": [
+                [
+                  "🕐 Pending",
+                  "✅ Completed",
+                  "🕐 Pending",
+                  "🕐 Pending"
+                ],
+                {
+                  "All": 4,
+                  "Pending": 3,
+                  "Completed": 1
+                }
+              ]
+            },
+            {
+              "checkpoint": "One-shot undo returns focus to current filter",
+              "expected": [
+                0,
+                true
+              ],
+              "actual": [
+                0,
+                true
+              ]
+            },
+            {
+              "checkpoint": "Restoration persists",
+              "expected": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ],
+              "actual": [
+                "Alpha",
+                "Bravo",
+                "Charlie",
+                "Delta"
+              ]
+            }
+          ],
+          "status": "PASS"
+        }
+      ]
+    },
+    "exact_six_step_sequence": {
+      "build": "802f9d0248ea1f06dc547da6d9dd6077a772cd42",
+      "served": "vite production preview",
+      "executed_utc": "2026-12-06T20:15:12.331674+00:00",
+      "platform": "Linux",
+      "browser": "133.0.6943.0",
+      "playwright": "1.62.0",
+      "node": "v24.22.3",
+      "checkpoints": [
+        {
+          "step": 1,
+          "expected": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 3 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 3 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "status": "PASS"
+        },
+        {
+          "step": 2,
+          "expected": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 3 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 3 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "status": "PASS"
+        },
+        {
+          "step": 3,
+          "expected": {
+            "order": [
+              "Outline",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 2 tasks completed",
+            "undo_deletion_count": 1
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Review"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 2 tasks completed",
+            "undo_deletion_count": 1
+          },
+          "status": "PASS"
+        },
+        {
+          "step": 4,
+          "expected": {
+            "order": [
+              "Outline",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 3 tasks completed",
+            "undo_deletion_count": 1
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "0 of 3 tasks completed",
+            "undo_deletion_count": 1
+          },
+          "status": "PASS"
+        },
+        {
+          "step": 5,
+          "expected": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 4 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 4 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "status": "PASS"
+        },
+        {
+          "step": 6,
+          "expected": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 4 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "actual": {
+            "order": [
+              "Outline",
+              "Slides",
+              "Review",
+              "Rehearse"
+            ],
+            "statuses": [
+              "🕐 Pending",
+              "✅ Completed",
+              "🕐 Pending",
+              "🕐 Pending"
+            ],
+            "summary": "1 of 4 tasks completed",
+            "undo_deletion_count": 0
+          },
+          "status": "PASS"
+        }
+      ],
+      "passed": 6,
+      "total": 6
+    },
+    "build_command": "npm run build",
+    "node": "v24.22.3",
+    "counting_scope": "The exact six-step sequence is one workflow with six checkpoints, not six independent test cases."
+  },
+  "limits": [
+    "Nha's reported Windows 11 Pro/Brave manual run was not independently reproduced in that exact environment.",
+    "The original manual record identifies ad361/final-qa and npm run dev, but the exact tested SHA and Brave version were not recorded.",
+    "The Windows Node 26 failure and workaround were not independently rerun. The failure screenshot supports the setup failure; post-workaround test output was not attached to the inspected revision.",
+    "The focused replay used the recorded Chromium 133/Linux environment and existing dependencies with unchanged package files and lockfile; CI independently used Ubuntu with Node 22.23.5 and its recorded browser versions.",
+    "These results apply to the immutable reviewed head and recorded synthetic merge. Later documentation revisions and integration decisions are outside this evidence snapshot."
+  ],
+  "record_type": "Immutable verification snapshot from PR #6 inspection before integration follow-up",
+  "verification_attribution": "Assistant-executed automated review checks; separate from Nha Pham's reported Windows/Brave manual observations and any student hands-on verification.",
+  "comparison_scope": "Branch comparisons describe the inspected head 802f9d0 against the recorded QA and main commits; they are not live PR metadata."
+}

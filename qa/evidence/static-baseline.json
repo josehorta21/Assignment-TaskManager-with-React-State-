@@ -1,0 +1,52 @@
+{
+  "variant": "baseline",
+  "source": "2fd99fe9c6d09f6c7e5fb36756bca241d5368754",
+  "environment": {
+    "os": "Debian 13 x86_64",
+    "node": "v24.22.3",
+    "eslint": "v9.39.1",
+    "eslint-plugin-react": "7.37.5"
+  },
+  "method": "Each JSX file is passed to the same installed ESLint configuration on stdin with its original relative path.",
+  "command": "./node_modules/.bin/eslint --stdin --stdin-filename <source-path> --max-warnings=0 --format json",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "sha256": "f1e68f02fbecb5f480c94c336f7a6860215dd787c93c160b0e58ce34850169b4",
+      "exitCode": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "path": "src/TaskManager.jsx",
+      "sha256": "415ae5a522ef0256420849267e2419b38da2ecdef37d69b226608fb0393505a2",
+      "exitCode": 1,
+      "errorCount": 1,
+      "warningCount": 0,
+      "messages": [
+        {
+          "ruleId": "no-restricted-syntax",
+          "severity": 2,
+          "message": "A wall-clock timestamp can repeat. Assign each task its own identifier.",
+          "line": 16,
+          "column": 11,
+          "nodeType": "CallExpression",
+          "messageId": "restrictedSyntax",
+          "endLine": 16,
+          "endColumn": 21
+        }
+      ]
+    },
+    {
+      "path": "src/main.jsx",
+      "sha256": "26c739b131ac4cd9501d988c6057eab42f3f72879ecc18a4fddabcc80a9dc526",
+      "exitCode": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    }
+  ],
+  "errors": 1,
+  "warnings": 0
+}

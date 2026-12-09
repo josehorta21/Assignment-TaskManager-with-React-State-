@@ -1,0 +1,40 @@
+{
+  "variant": "final",
+  "source": "corrected working tree",
+  "environment": {
+    "os": "Debian 13 x86_64",
+    "node": "v24.22.3",
+    "eslint": "v9.39.1",
+    "eslint-plugin-react": "7.37.5"
+  },
+  "method": "Each JSX file is passed to the same installed ESLint configuration on stdin with its original relative path.",
+  "command": "./node_modules/.bin/eslint --stdin --stdin-filename <source-path> --max-warnings=0 --format json",
+  "files": [
+    {
+      "path": "src/App.jsx",
+      "sha256": "f1e68f02fbecb5f480c94c336f7a6860215dd787c93c160b0e58ce34850169b4",
+      "exitCode": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "path": "src/TaskManager.jsx",
+      "sha256": "f625c419038b02eb9665c15dbdeee6d2414c101a2fca77bdce3a38657e6a9ecb",
+      "exitCode": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    },
+    {
+      "path": "src/main.jsx",
+      "sha256": "26c739b131ac4cd9501d988c6057eab42f3f72879ecc18a4fddabcc80a9dc526",
+      "exitCode": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "messages": []
+    }
+  ],
+  "errors": 0,
+  "warnings": 0
+}
