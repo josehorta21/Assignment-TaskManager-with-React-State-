@@ -99,11 +99,21 @@ export function usePersistentTasks() {
       return;
     }
 
-    // Serialize each read/modify/write across tabs. Lock callbacks contain no awaits.
     let acquired = false;
     return locks.request(TASK_STORAGE_KEY, () => {
       acquired = true;
       apply();
+      // Firefox publishes localStorage writes at the end of the current task.
+      // Keep the lock until that boundary before the next tab reads the snapshot.
+      return new Promise(resolve => {
+        const { port1, port2 } = new globalThis.MessageChannel();
+        port1.onmessage = () => {
+          port1.close();
+          port2.close();
+          resolve();
+        };
+        port2.postMessage(null);
+      });
     }).catch(error => {
       if (acquired) throw error;
       apply();

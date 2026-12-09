@@ -254,9 +254,15 @@ def concurrent_add(page, log):
     button(rows(second).filter(has_text="From B"), "Complete").click()
     target = rows(page).filter(has_text="From B").locator(".tm-status")
     expect(target).to_have_text("✅ Completed")
-    check(log, "Each concurrent submission has independent status",
-          ["🕐 Pending", "✅ Completed"],
-          lambda: [rows(page).filter(has_text=name).locator(".tm-status").inner_text() for name in ["From A", "From B"]])
+
+    def submission_statuses():
+        return [rows(page).filter(has_text=name).locator(".tm-status").inner_text() for name in ("From A", "From B")]
+
+    expected = ["🕐 Pending", "✅ Completed"]
+    check(log, "Each concurrent submission has independent status", expected, submission_statuses)
+    page.reload()
+    expect(rows(page)).to_have_count(2)
+    check(log, "Reload preserves both submissions and their independent status", expected, submission_statuses)
 
 
 def removed_draft(page, log):
