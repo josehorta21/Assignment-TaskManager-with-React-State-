@@ -81,7 +81,7 @@ The runner builds the app, serves the production assets on a temporary local por
 | Defect management | [Four original tracked defects and the additional Windows test-environment finding](qa/defects.md) |
 | Focused AI use | [Original review prompts and Nha's formatting/requirements record](qa/ai-use.md) |
 | Assessment and presentation | [Quality report](qa/quality-report.md) · [Editable PowerPoint](qa/presentation/task-manager-testing.pptx) · [Classroom PDF](qa/presentation/task-manager-testing.pdf) · [Offline presentation](qa/presentation/task-manager-testing.html) |
-| Team participation and demonstration | [Partner contribution record](qa/contributions.md) · [Live demo guide](qa/presentation/presenter-guide.md) |
+| Team participation and demonstration | [Partner contribution record](qa/contributions.md) · [Presenter guide](qa/presentation/presenter-guide.md) |
 
 ## Application structure
 
